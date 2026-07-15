@@ -1,0 +1,43 @@
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-orb {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+}
+
+.orb-1 {
+  top: -10rem;
+  left: -8rem;
+}
+
+.orb-2 {
+  bottom: -12rem;
+  right: -10rem;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 26rem;
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+
+  .logo {
+    display: block;
+    height: 2.5rem;
+    width: auto;
+    border-radius: 0.5rem;
+    margin: 0 auto 1.5rem;
+  }
+}

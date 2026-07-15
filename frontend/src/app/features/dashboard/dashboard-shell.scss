@@ -1,0 +1,46 @@
+// Shared by all 5 role dashboards (Phase 1 shells) — referenced via styleUrl so each dashboard
+// component doesn't need its own near-identical stylesheet yet. Real per-role metrics/charts
+// land in Phase 4 and will likely need their own styles at that point.
+:host {
+  display: block;
+  padding: 2rem 1.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.welcome {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+}
+
+.subtitle {
+  margin: 0 0 2rem;
+  color: var(--muted);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+
+  .stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+}
+
+.placeholder-note {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

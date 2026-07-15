@@ -3,6 +3,7 @@ backend/**/bin/
 backend/**/obj/
 backend/**/*.user
 backend/storage/
+backend/**/logs/
 .vs/
 
 # appsettings.*.json real files are never committed — only the .example.json templates are.

@@ -8,7 +8,9 @@ import {
 } from '@angular/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { routes } from './app.routes';
+import { AuthService } from './core/auth/auth.service';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { refreshInterceptor } from './core/interceptors/refresh.interceptor';
@@ -22,5 +24,8 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor, refreshInterceptor, errorInterceptor])),
     provideAppInitializer(() => inject(ThemeService).init()),
+    // Best-effort session restore from the httpOnly refresh cookie — resolves to false rather
+    // than throwing when there's no valid session, so app bootstrap never blocks on this.
+    provideAppInitializer(() => firstValueFrom(inject(AuthService).tryRestoreSession())),
   ],
 };

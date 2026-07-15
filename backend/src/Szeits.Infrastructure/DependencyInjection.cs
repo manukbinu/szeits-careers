@@ -38,6 +38,7 @@ public static class DependencyInjection
         services.AddScoped<IJwtTokenService, JwtTokenService>();
 
         services.Configure<SmtpSettings>(configuration.GetSection(SmtpSettings.SectionName));
+        services.Configure<AppUrlSettings>(configuration.GetSection(AppUrlSettings.SectionName));
         services.AddScoped<IEmailService, MailKitEmailService>();
 
         services.Configure<FileStorageSettings>(configuration.GetSection(FileStorageSettings.SectionName));

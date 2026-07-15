@@ -1,0 +1,81 @@
+// Shared layout for the 5 auth feature pages (login/register/forgot/reset/verify).
+// @use '../../../../styles/auth-form' as *; from features/auth/*/*.component.scss.
+
+.title {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  color: var(--foreground);
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.error-banner {
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border-radius: 0.75rem;
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  a {
+    display: block;
+    margin-top: 4px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+.success-banner {
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border-radius: 0.75rem;
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--foreground);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.submit-btn {
+  margin-top: 12px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ::ng-deep .mdc-circular-progress__indeterminate-circle-graphic circle {
+    stroke: #ffffff;
+  }
+}
+
+.links {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}

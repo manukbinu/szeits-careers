@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, finalize, shareReplay, tap } from 'rxjs';
-import { CurrentUser } from '../models/user.model';
 import { SessionStore } from './session.store';
 
+/** Matches the backend's RefreshTokenResponse exactly — access token only. Unlike login, this
+ * endpoint doesn't also return the user (the caller already has one, or is bootstrapping and
+ * follows up with GET /auth/me — see AuthService.tryRestoreSession). */
 interface RefreshResponse {
   accessToken: string;
-  user: CurrentUser;
 }
 
 /** Coalesces concurrent 401s behind a single in-flight refresh call via shareReplay, so N

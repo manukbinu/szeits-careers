@@ -4,10 +4,11 @@ namespace Szeits.Application.Common.Interfaces;
 
 public interface IUnitOfWork
 {
-    IRepository<User> Users { get; }
+    IUserRepository Users { get; }
     IRepository<Role> Roles { get; }
     IRepository<Permission> Permissions { get; }
-    IRepository<RefreshToken> RefreshTokens { get; }
+    IRepository<UserRole> UserRoles { get; }
+    IRefreshTokenRepository RefreshTokens { get; }
     IRepository<Candidate> Candidates { get; }
     IRepository<Employee> Employees { get; }
     IRepository<Department> Departments { get; }

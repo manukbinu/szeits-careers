@@ -1,0 +1,64 @@
+.shell-container {
+  height: 100vh;
+  background: var(--background);
+}
+
+.sidenav {
+  width: 15rem;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 1.25rem 1rem;
+
+  .logo {
+    height: 2rem;
+    width: auto;
+    border-radius: 0.4rem;
+  }
+
+  .brand-name {
+    font-size: 1.1rem;
+    color: var(--foreground);
+  }
+}
+
+.active-link {
+  background: rgba(13, 148, 136, 0.1) !important;
+  color: var(--accent) !important;
+
+  mat-icon {
+    color: var(--accent) !important;
+  }
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  gap: 0.5rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--foreground);
+}
+
+.page-content {
+  min-height: calc(100vh - 64px);
+}

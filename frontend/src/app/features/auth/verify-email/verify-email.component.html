@@ -1,0 +1,29 @@
+@switch (state()) {
+  @case ('verifying') {
+    <h1 class="font-display title">Verifying your email…</h1>
+    <div class="spinner-row">
+      <mat-spinner diameter="32" />
+    </div>
+  }
+  @case ('succeeded') {
+    <h1 class="font-display title">Email verified</h1>
+    <p class="subtitle">Your account is active. You can now sign in.</p>
+    <div class="links">
+      <a routerLink="/auth/login">Go to sign in</a>
+    </div>
+  }
+  @case ('failed') {
+    <h1 class="font-display title">Verification failed</h1>
+    <p class="subtitle">{{ errorMessage() }}</p>
+
+    @if (resent()) {
+      <p class="success-banner">A new verification email is on its way.</p>
+    } @else if (email) {
+      <button mat-flat-button class="btn-primary shine submit-btn" (click)="resend()">Resend verification email</button>
+    }
+
+    <div class="links">
+      <a routerLink="/auth/login">Back to sign in</a>
+    </div>
+  }
+}

@@ -5,10 +5,11 @@ namespace Szeits.Infrastructure.Persistence.Repositories;
 
 public class UnitOfWork(SzeitsDbContext context) : IUnitOfWork
 {
-    public IRepository<User> Users { get; } = new Repository<User>(context);
+    public IUserRepository Users { get; } = new UserRepository(context);
     public IRepository<Role> Roles { get; } = new Repository<Role>(context);
     public IRepository<Permission> Permissions { get; } = new Repository<Permission>(context);
-    public IRepository<RefreshToken> RefreshTokens { get; } = new Repository<RefreshToken>(context);
+    public IRepository<UserRole> UserRoles { get; } = new Repository<UserRole>(context);
+    public IRefreshTokenRepository RefreshTokens { get; } = new RefreshTokenRepository(context);
     public IRepository<Candidate> Candidates { get; } = new Repository<Candidate>(context);
     public IRepository<Employee> Employees { get; } = new Repository<Employee>(context);
     public IRepository<Department> Departments { get; } = new Repository<Department>(context);
