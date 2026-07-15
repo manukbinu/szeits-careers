@@ -1,0 +1,213 @@
+// Szeits glassmorphism design system — ported near-verbatim from the public marketing site
+// (C:\Manu\szeits\app\globals.css) so the internal platform shares the same visual language:
+// glass cards, spotlight cursor-follow hover, shine sweep on primary CTAs, floating glow
+// orbs, and a clamp()-based responsive display type scale. Plain CSS, no Tailwind dependency.
+
+// Display type scale — headings are a design element, not just bold text.
+.text-display-xl {
+  font-size: clamp(2.75rem, 6vw + 1rem, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.text-display-lg {
+  font-size: clamp(2.25rem, 4.5vw + 1rem, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.text-display-md {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+// Accent gradient — used sparingly (headline highlight words, KPI numbers).
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-accent {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+// Glassmorphism system: two depths so hero/feature panels can read as "closer" than
+// routine content cards.
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--shadow-elev);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .glass {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-elev);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .glass-strong {
+  background: linear-gradient(160deg, rgba(45, 212, 191, 0.12), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(163, 230, 53, 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass:hover,
+  .glass-strong:hover,
+  .glass-hover:hover {
+    box-shadow: var(--shadow-elev-hover);
+    transform: translateY(-3px);
+    border-color: rgba(45, 212, 191, 0.35);
+  }
+}
+
+@media (hover: none) {
+  .glass:active,
+  .glass-strong:active,
+  .glass-hover:active {
+    box-shadow: var(--shadow-elev-hover);
+    transform: scale(0.98);
+  }
+}
+
+// Buttons — fully rounded pill shape, matches the marketing site's CTA styling exactly.
+.btn-primary {
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  color: #ffffff;
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+  border: none;
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 24px var(--glow);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-ghost {
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 12px 32px var(--glow);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+}
+
+// Circular icon buttons (nav actions, theme toggle).
+.btn-icon {
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Sweeping highlight on primary CTAs, replayed on hover.
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shine:hover::after {
+    left: 125%;
+  }
+}
+
+@media (hover: none) {
+  .shine:active::after {
+    left: 125%;
+  }
+}
+
+// Floating glow orbs used as ambient background depth.
+.glow-orb {
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+
+.dark .glow-orb {
+  opacity: 0.4;
+}
+
+// Spotlight cursor-follow highlight on cards (set --x/--y from a mousemove handler).
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(460px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+// Respect prefers-reduced-motion: neutralize animations/transitions app-wide.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

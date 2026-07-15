@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Szeits.Application/Szeits.Application.csproj" />
+    <Project Path="src/Szeits.Domain/Szeits.Domain.csproj" />
+    <Project Path="src/Szeits.Infrastructure/Szeits.Infrastructure.csproj" />
+    <Project Path="src/Szeits.WebApi/Szeits.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Szeits.Application.Tests/Szeits.Application.Tests.csproj" />
+    <Project Path="tests/Szeits.Domain.Tests/Szeits.Domain.Tests.csproj" />
+    <Project Path="tests/Szeits.WebApi.IntegrationTests/Szeits.WebApi.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

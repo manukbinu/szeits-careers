@@ -1,0 +1,6 @@
+@Szeits.WebApi_HostAddress = http://localhost:5145
+
+GET {{Szeits.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

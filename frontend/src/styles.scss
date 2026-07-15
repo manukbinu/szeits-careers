@@ -1,0 +1,47 @@
+// Szeits global styles. Material theming lives in styles/_theme.scss (custom brand palette);
+// brand color tokens live in styles/_tokens.scss; the glassmorphism/CTA design system ported
+// from the public marketing site lives in styles/_glassmorphism.scss.
+@use './styles/tokens';
+@use './styles/theme';
+@use './styles/glassmorphism';
+
+// Self-hosted brand fonts (no Google Fonts CDN call needed for an internal enterprise app).
+// "as *" — these are plain CSS files, not Sass modules, so there's no namespace worth keeping.
+@use '@fontsource/inter/400.css' as *;
+@use '@fontsource/inter/500.css' as *;
+@use '@fontsource/inter/600.css' as *;
+@use '@fontsource/space-grotesk/500.css' as *;
+@use '@fontsource/space-grotesk/600.css' as *;
+@use '@fontsource/space-grotesk/700.css' as *;
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+html {
+  height: 100%;
+  background: var(--background);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Space Grotesk', Inter, ui-sans-serif, system-ui, sans-serif;
+}
+/* You can add global styles to this file, and also import other style files */

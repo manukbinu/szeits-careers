@@ -1,0 +1,30 @@
+# --- Backend (.NET) ---
+backend/**/bin/
+backend/**/obj/
+backend/**/*.user
+backend/storage/
+.vs/
+
+# appsettings.*.json real files are never committed — only the .example.json templates are.
+**/appsettings.Production.json
+**/appsettings.*.Secrets.json
+
+# --- Frontend (Angular) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+frontend/*.log
+
+# --- Deploy ---
+deploy/env/appsettings.Production.json
+
+# --- Editors / OS ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

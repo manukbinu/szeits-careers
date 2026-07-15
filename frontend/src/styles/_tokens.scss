@@ -1,0 +1,35 @@
+// Szeits brand tokens — copied verbatim from the public marketing site
+// (C:\Manu\szeits\app\globals.css) so the internal platform shares the exact same
+// visual language. Light and dark are both fully designed; dark is not a desaturated
+// afterthought. --accent (teal) drives primary CTAs/links, --accent-2 (green) is the
+// gradient stop, --gold is a rare brighter-green highlight — not the everyday link color.
+
+:root {
+  --background: #faf9fc;
+  --foreground: #10201c;
+  --muted: #5c6f68;
+  --surface: #ffffff;
+  --surface-2: #eef4f1;
+  --border: rgba(16, 32, 28, 0.09);
+  --accent: #0d9488;
+  --accent-2: #4d7c0f;
+  --gold: #65a30d;
+  --glow: rgba(13, 148, 136, 0.16);
+  --shadow-elev: 0 1px 2px rgba(16, 32, 28, 0.04), 0 20px 45px rgba(16, 32, 28, 0.08);
+  --shadow-elev-hover: 0 2px 4px rgba(16, 32, 28, 0.05), 0 28px 60px rgba(13, 148, 136, 0.14);
+}
+
+.dark {
+  --background: #070c0b;
+  --foreground: #f2f7f5;
+  --muted: #9db3ac;
+  --surface: #0e1614;
+  --surface-2: #142320;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #2dd4bf;
+  --accent-2: #84cc16;
+  --gold: #a3e635;
+  --glow: rgba(45, 212, 191, 0.35);
+  --shadow-elev: 0 1px 2px rgba(0, 0, 0, 0.4), 0 20px 45px rgba(0, 0, 0, 0.45);
+  --shadow-elev-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 28px 70px rgba(45, 212, 191, 0.3);
+}

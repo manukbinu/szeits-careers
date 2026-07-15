@@ -1,0 +1,46 @@
+// Angular Material M3 theme built from the real Szeits brand palette (see _theme-colors.scss)
+// and typography (Space Grotesk for headings/brand moments, Inter for body text — matching
+// C:\Manu\szeits\app\layout.tsx). Material's tonal-palette derivation from a seed hex won't
+// reproduce that exact hex at every tone stop (HCT color-space math) — Material *components*
+// will be a very close but not pixel-identical teal. Bespoke brand surfaces (CTA gradients,
+// KPI numbers, glass cards) reference the raw --accent/--accent-2 tokens from _tokens.scss
+// directly instead, so brand-critical surfaces stay pixel-exact.
+
+@use '@angular/material' as mat;
+@use './theme-colors' as theme;
+
+$typography-config: (
+  plain-family: 'Inter, ui-sans-serif, system-ui, sans-serif',
+  brand-family: 'Space Grotesk, Inter, ui-sans-serif, system-ui, sans-serif',
+  bold-weight: 700,
+  medium-weight: 600,
+  regular-weight: 400,
+);
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: theme.$primary-palette,
+        tertiary: theme.$tertiary-palette,
+      ),
+      typography: $typography-config,
+      density: 0,
+    )
+  );
+}
+
+html.dark {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: theme.$primary-palette,
+        tertiary: theme.$tertiary-palette,
+      ),
+      typography: $typography-config,
+      density: 0,
+    )
+  );
+}
