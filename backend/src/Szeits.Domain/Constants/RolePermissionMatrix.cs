@@ -73,6 +73,7 @@ public static class RolePermissionMatrix
             PermissionCodes.DeliverablesSubmit,
             PermissionCodes.ReportsViewOwnPerformance,
             PermissionCodes.InterviewsSchedule, // as interviewer, own panel assignments only — ownership-checked in the service layer
+            PermissionCodes.InterviewsRecordFeedback, // own assigned interviews only — ownership-checked in the service layer
         ],
 
         [RoleNames.Candidate] =

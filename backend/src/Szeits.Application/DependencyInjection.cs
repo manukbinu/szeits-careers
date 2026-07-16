@@ -5,6 +5,9 @@ using Szeits.Application.Features.Auth;
 using Szeits.Application.Features.Applications;
 using Szeits.Application.Features.Candidates;
 using Szeits.Application.Features.Departments;
+using Szeits.Application.Features.Employees;
+using Szeits.Application.Features.Interviews;
+using Szeits.Application.Features.Notifications;
 using Szeits.Application.Features.Skills;
 using Szeits.Application.Features.Vacancies;
 
@@ -23,6 +26,9 @@ public static class DependencyInjection
         services.AddScoped<IVacancyService, VacancyService>();
         services.AddScoped<ICandidateService, CandidateService>();
         services.AddScoped<IJobApplicationService, JobApplicationService>();
+        services.AddScoped<IEmployeeService, EmployeeService>();
+        services.AddScoped<IInterviewService, InterviewService>();
+        services.AddScoped<INotificationService, NotificationService>();
 
         return services;
     }

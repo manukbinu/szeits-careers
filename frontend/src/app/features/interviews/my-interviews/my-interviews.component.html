@@ -1,0 +1,59 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">My interviews</h1>
+    <p class="subtitle">Interviews you're assigned to as interviewer.</p>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (interviews().length === 0) {
+    <p class="empty-state">No interviews assigned to you yet.</p>
+  } @else {
+    @for (interview of interviews(); track interview.id) {
+      <section class="glass panel">
+        <h2>{{ interview.candidateName }} &middot; {{ interview.vacancyTitle }}</h2>
+        <p class="subtitle">
+          Round {{ interview.round }} &middot; {{ humanizeEnum(interview.roundCategory) }} &middot; {{ humanizeEnum(interview.mode) }} &middot;
+          {{ interview.scheduledAtUtc | date: 'medium' }} &middot; {{ humanizeEnum(interview.status) }}
+        </p>
+
+        @if (interview.feedback) {
+          <p class="rich-text">{{ interview.outcome ? humanizeEnum(interview.outcome) + ': ' : '' }}{{ interview.feedback }}</p>
+        } @else {
+          <form [formGroup]="feedbackForm" (ngSubmit)="submitFeedback(interview)" class="feedback-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Feedback</mat-label>
+              <textarea matInput formControlName="feedback" rows="3"></textarea>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Rating (1-5)</mat-label>
+              <input matInput type="number" min="1" max="5" formControlName="rating" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Outcome</mat-label>
+              <mat-select formControlName="outcome">
+                @for (outcome of interviewOutcomes; track outcome) {
+                  <mat-option [value]="outcome">{{ humanizeEnum(outcome) }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <button mat-flat-button type="submit" class="btn-primary shine" [disabled]="submittingId() === interview.id">
+              @if (submittingId() === interview.id) {
+                <mat-spinner diameter="20" />
+              } @else {
+                Submit feedback
+              }
+            </button>
+          </form>
+        }
+      </section>
+    }
+  }
+</div>

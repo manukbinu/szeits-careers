@@ -2,13 +2,15 @@ using Szeits.Application.Common.Exceptions;
 using Szeits.Application.Common.Interfaces;
 using Szeits.Application.Common.Models;
 using Szeits.Application.Features.Applications.DTOs;
+using Szeits.Application.Features.Notifications;
 using Szeits.Domain.Constants;
 using Szeits.Domain.Entities;
 using Szeits.Domain.Enums;
 
 namespace Szeits.Application.Features.Applications;
 
-public class JobApplicationService(IUnitOfWork unitOfWork, ICurrentUserService currentUserService, TimeProvider timeProvider) : IJobApplicationService
+public class JobApplicationService(
+    IUnitOfWork unitOfWork, ICurrentUserService currentUserService, INotificationService notificationService, TimeProvider timeProvider) : IJobApplicationService
 {
     public async Task<ApplicationDto> ApplyAsync(CreateApplicationRequest request, CancellationToken cancellationToken = default)
     {
@@ -57,6 +59,8 @@ public class JobApplicationService(IUnitOfWork unitOfWork, ICurrentUserService c
 
         await AddHistoryAsync(application.Id, existing?.Status == ApplicationStatus.Withdrawn ? ApplicationStatus.Withdrawn : null, ApplicationStatus.Applied,
             existing?.Status == ApplicationStatus.Withdrawn ? "Re-applied after withdrawal" : null, cancellationToken);
+
+        await NotifyHiringManagerOfNewApplicationAsync(vacancy, cancellationToken);
 
         return await GetByIdAsync(application.Id, cancellationToken);
     }
@@ -129,8 +133,36 @@ public class JobApplicationService(IUnitOfWork unitOfWork, ICurrentUserService c
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await AddHistoryAsync(id, fromStatus, request.NewStatus, request.Notes, cancellationToken);
+        await NotifyCandidateOfStatusChangeAsync(application, cancellationToken);
 
         return await GetByIdAsync(id, cancellationToken);
+    }
+
+    private async Task NotifyHiringManagerOfNewApplicationAsync(Vacancy vacancy, CancellationToken cancellationToken)
+    {
+        if (vacancy.HiringManagerEmployeeId is not { } employeeId) return;
+
+        var hiringManager = await unitOfWork.Employees.GetByIdAsync(employeeId, cancellationToken);
+        if (hiringManager is null) return;
+
+        await notificationService.CreateAsync(
+            hiringManager.UserId, NotificationType.NewApplication,
+            "New application received", $"A new candidate applied to \"{vacancy.Title}\".", $"/applications/{vacancy.Id}", cancellationToken);
+    }
+
+    private async Task NotifyCandidateOfStatusChangeAsync(JobApplication application, CancellationToken cancellationToken)
+    {
+        (NotificationType Type, string Title, string Message)? notification = application.Status switch
+        {
+            ApplicationStatus.Selected => (NotificationType.CandidateApproval, "You've been selected!", $"You've been selected for \"{application.Vacancy.Title}\"."),
+            ApplicationStatus.Rejected => (NotificationType.CandidateRejection, "Application update", $"Your application for \"{application.Vacancy.Title}\" was not successful."),
+            _ => null,
+        };
+        if (notification is null) return;
+
+        await notificationService.CreateAsync(
+            application.Candidate.UserId, notification.Value.Type, notification.Value.Title, notification.Value.Message,
+            $"/candidate/applications/{application.Id}", cancellationToken);
     }
 
     private void EnsureTargetStatusPermission(ApplicationStatus newStatus)

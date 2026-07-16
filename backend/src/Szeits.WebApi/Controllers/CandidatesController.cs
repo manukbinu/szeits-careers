@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.StaticFiles;
 using Szeits.Application.Common.Models;
 using Szeits.Application.Features.Candidates;
 using Szeits.Application.Features.Candidates.DTOs;
+using Szeits.Application.Features.Employees;
+using Szeits.Application.Features.Employees.DTOs;
 using Szeits.Domain.Constants;
 
 namespace Szeits.WebApi.Controllers;
@@ -11,7 +13,7 @@ namespace Szeits.WebApi.Controllers;
 [ApiController]
 [Route("api/v1/candidates")]
 [Authorize]
-public class CandidatesController(ICandidateService candidateService) : ControllerBase
+public class CandidatesController(ICandidateService candidateService, IEmployeeService employeeService) : ControllerBase
 {
     private static readonly FileExtensionContentTypeProvider ContentTypeProvider = new();
 
@@ -83,6 +85,14 @@ public class CandidatesController(ICandidateService candidateService) : Controll
     {
         var (content, fileName) = await candidateService.GetResumeStreamAsync(id, cancellationToken);
         return File(content, ResolveContentType(fileName), fileName);
+    }
+
+    [HttpPost("{id:long}/convert-to-employee")]
+    [Authorize(Policy = PermissionCodes.ApplicationsConvertToEmployee)]
+    public async Task<ActionResult<EmployeeDto>> ConvertToEmployee(long id, ConvertToEmployeeRequest request, CancellationToken cancellationToken)
+    {
+        var employee = await employeeService.ConvertCandidateToEmployeeAsync(id, request, cancellationToken);
+        return Ok(employee);
     }
 
     private static string ResolveContentType(string fileName) =>

@@ -1,0 +1,36 @@
+.feedback-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1rem;
+  align-items: start;
+  margin-top: 0.5rem;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  button {
+    grid-column: 1 / -1;
+    width: fit-content;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.full-width {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.rich-text {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .feedback-form {
+    grid-template-columns: 1fr;
+  }
+}

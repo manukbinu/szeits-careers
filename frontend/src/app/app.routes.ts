@@ -91,6 +91,10 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/applications/application-detail/application-detail.component').then((m) => m.ApplicationDetailComponent),
       },
+      {
+        path: 'employees',
+        loadComponent: () => import('./features/employees/employee-list/employee-list.component').then((m) => m.EmployeeListComponent),
+      },
     ],
   },
   {
@@ -135,6 +139,10 @@ export const routes: Routes = [
         path: 'applications/:id',
         loadComponent: () =>
           import('./features/applications/application-detail/application-detail.component').then((m) => m.ApplicationDetailComponent),
+      },
+      {
+        path: 'employees',
+        loadComponent: () => import('./features/employees/employee-list/employee-list.component').then((m) => m.EmployeeListComponent),
       },
     ],
   },
@@ -185,6 +193,10 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/applications/application-detail/application-detail.component').then((m) => m.ApplicationDetailComponent),
       },
+      {
+        path: 'employees',
+        loadComponent: () => import('./features/employees/employee-list/employee-list.component').then((m) => m.EmployeeListComponent),
+      },
     ],
   },
   {
@@ -196,6 +208,10 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('./features/dashboard/employee/employee-dashboard.component').then((m) => m.EmployeeDashboardComponent),
+      },
+      {
+        path: 'interviews',
+        loadComponent: () => import('./features/interviews/my-interviews/my-interviews.component').then((m) => m.MyInterviewsComponent),
       },
     ],
   },

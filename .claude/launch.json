@@ -5,7 +5,8 @@
       "name": "frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start", "--prefix", "frontend"],
-      "port": 4200
+      "port": 4200,
+      "autoPort": true
     },
     {
       "name": "backend",

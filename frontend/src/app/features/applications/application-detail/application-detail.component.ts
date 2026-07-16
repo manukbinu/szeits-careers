@@ -1,16 +1,20 @@
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ApplicationStatus, humanizeEnum } from '../../../core/models/enums';
+import { ApplicationStatus, INTERVIEW_MODES, ROUND_CATEGORIES, InterviewMode, RoundCategory, humanizeEnum } from '../../../core/models/enums';
 import { ProblemDetails } from '../../../core/models/problem-details.model';
 import { StatusBadgeComponent } from '../../../shared/ui/status-badge/status-badge.component';
+import { EmployeeListItem } from '../../employees/employee.model';
+import { EmployeesService } from '../../employees/employees.service';
+import { Interview } from '../../interviews/interview.model';
+import { InterviewsService } from '../../interviews/interviews.service';
 import { ApplicationsService } from '../applications.service';
 import { Application } from '../application.model';
 
@@ -30,20 +34,49 @@ const NEXT_STATUSES: Record<ApplicationStatus, ApplicationStatus[]> = {
 
 @Component({
   selector: 'sz-application-detail',
-  imports: [DatePipe, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressSpinnerModule, MatSelectModule, RouterLink, StatusBadgeComponent],
+  imports: [
+    DatePipe,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatProgressSpinnerModule,
+    MatSelectModule,
+    RouterLink,
+    StatusBadgeComponent,
+  ],
   templateUrl: './application-detail.component.html',
   styleUrl: './application-detail.component.scss',
 })
 export class ApplicationDetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly applicationsService = inject(ApplicationsService);
+  private readonly interviewsService = inject(InterviewsService);
+  private readonly employeesService = inject(EmployeesService);
 
   protected readonly humanizeEnum = humanizeEnum;
+  protected readonly roundCategories = ROUND_CATEGORIES;
+  protected readonly interviewModes = INTERVIEW_MODES;
   protected readonly application = signal<Application | null>(null);
   protected readonly isLoading = signal(true);
   protected readonly isTransitioning = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly rejectionReasonControl = new FormControl('');
+
+  protected readonly interviews = signal<Interview[]>([]);
+  protected readonly interviewers = signal<EmployeeListItem[]>([]);
+  protected readonly isScheduling = signal(false);
+  protected readonly scheduleError = signal<string | null>(null);
+
+  protected readonly scheduleForm = new FormGroup({
+    round: new FormControl(1, { nonNullable: true, validators: [Validators.required, Validators.min(1)] }),
+    roundCategory: new FormControl<RoundCategory>('Screening', { nonNullable: true, validators: [Validators.required] }),
+    mode: new FormControl<InterviewMode>('Video', { nonNullable: true, validators: [Validators.required] }),
+    scheduledAtUtc: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    durationMinutes: new FormControl(30, { nonNullable: true, validators: [Validators.required, Validators.min(5)] }),
+    locationOrMeetingLink: new FormControl(''),
+    primaryInterviewerEmployeeId: new FormControl<number | null>(null, { validators: [Validators.required] }),
+  });
 
   protected get nextStatuses(): ApplicationStatus[] {
     const status = this.application()?.status;
@@ -52,6 +85,45 @@ export class ApplicationDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.load();
+    this.employeesService.getAll().subscribe((interviewers) => this.interviewers.set(interviewers));
+  }
+
+  scheduleInterview(): void {
+    const application = this.application();
+    if (!application || this.scheduleForm.invalid) {
+      this.scheduleForm.markAllAsTouched();
+      return;
+    }
+
+    this.isScheduling.set(true);
+    this.scheduleError.set(null);
+
+    const { round, roundCategory, mode, scheduledAtUtc, durationMinutes, locationOrMeetingLink, primaryInterviewerEmployeeId } =
+      this.scheduleForm.getRawValue();
+    this.interviewsService
+      .schedule({
+        jobApplicationId: application.id,
+        round,
+        roundCategory,
+        mode,
+        scheduledAtUtc: new Date(scheduledAtUtc).toISOString(),
+        durationMinutes,
+        locationOrMeetingLink: locationOrMeetingLink || undefined,
+        primaryInterviewerEmployeeId: primaryInterviewerEmployeeId!,
+      })
+      .subscribe({
+        next: () => {
+          this.isScheduling.set(false);
+          this.scheduleForm.reset({ round: 1, roundCategory: 'Screening', mode: 'Video', durationMinutes: 30 });
+          this.loadInterviews(application.id);
+          this.applicationsService.getById(application.id).subscribe((updated) => this.application.set(updated));
+        },
+        error: (error: unknown) => {
+          this.isScheduling.set(false);
+          const problem = error instanceof HttpErrorResponse ? (error.error as ProblemDetails) : undefined;
+          this.scheduleError.set(problem?.title ?? 'Could not schedule the interview.');
+        },
+      });
   }
 
   private load(): void {
@@ -64,6 +136,11 @@ export class ApplicationDetailComponent implements OnInit {
       },
       error: () => this.isLoading.set(false),
     });
+    this.loadInterviews(id);
+  }
+
+  private loadInterviews(jobApplicationId: number): void {
+    this.interviewsService.getForApplication(jobApplicationId).subscribe((interviews) => this.interviews.set(interviews));
   }
 
   moveTo(newStatus: ApplicationStatus): void {

@@ -1,4 +1,6 @@
-import { Component, computed, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
@@ -10,6 +12,9 @@ import { AuthService } from '../../core/auth/auth.service';
 import { RoleNames } from '../../core/auth/role-names';
 import { SessionStore } from '../../core/auth/session.store';
 import { ThemeService } from '../../core/theme/theme.service';
+import { humanizeEnum } from '../../core/models/enums';
+import { Notification } from '../../features/notifications/notification.model';
+import { NotificationsService } from '../../features/notifications/notifications.service';
 
 interface NavItem {
   label: string;
@@ -23,6 +28,7 @@ function recruitmentNavItems(base: string): NavItem[] {
     { label: 'Vacancies', icon: 'work', route: `${base}/vacancies` },
     { label: 'Candidates', icon: 'people', route: `${base}/candidates` },
     { label: 'Applications', icon: 'assignment', route: `${base}/applications` },
+    { label: 'Employees', icon: 'badge', route: `${base}/employees` },
   ];
 }
 
@@ -34,7 +40,10 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
   ],
   [RoleNames.HR]: [{ label: 'Dashboard', icon: 'dashboard', route: '/hr' }, ...recruitmentNavItems('/hr')],
   [RoleNames.Admin]: [{ label: 'Dashboard', icon: 'dashboard', route: '/admin' }, ...recruitmentNavItems('/admin')],
-  [RoleNames.Employee]: [{ label: 'Dashboard', icon: 'dashboard', route: '/employee' }],
+  [RoleNames.Employee]: [
+    { label: 'Dashboard', icon: 'dashboard', route: '/employee' },
+    { label: 'My interviews', icon: 'event', route: '/employee/interviews' },
+  ],
   [RoleNames.Candidate]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/candidate' },
     { label: 'My applications', icon: 'assignment', route: '/candidate/applications' },
@@ -44,22 +53,57 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
 
 @Component({
   selector: 'sz-authenticated-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatSidenavModule, MatListModule, MatIconModule, MatButtonModule, MatMenuModule],
+  imports: [
+    DatePipe,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    MatToolbarModule,
+    MatSidenavModule,
+    MatListModule,
+    MatIconModule,
+    MatButtonModule,
+    MatMenuModule,
+    MatBadgeModule,
+  ],
   templateUrl: './authenticated-shell.component.html',
   styleUrl: './authenticated-shell.component.scss',
 })
-export class AuthenticatedShellComponent {
+export class AuthenticatedShellComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly notificationsService = inject(NotificationsService);
 
   protected readonly sessionStore = inject(SessionStore);
   protected readonly theme = inject(ThemeService);
+  protected readonly humanizeEnum = humanizeEnum;
+
+  protected readonly notifications = signal<Notification[]>([]);
+  protected readonly unreadCount = signal(0);
 
   protected readonly navItems = computed<NavItem[]>(() => {
     const user = this.sessionStore.currentUser();
     if (!user) return [];
     return user.roles.flatMap((role) => NAV_BY_ROLE[role] ?? []);
   });
+
+  ngOnInit(): void {
+    this.loadNotifications();
+  }
+
+  loadNotifications(): void {
+    this.notificationsService.getMine().subscribe((notifications) => this.notifications.set(notifications));
+    this.notificationsService.getUnreadCount().subscribe((count) => this.unreadCount.set(count));
+  }
+
+  markAsRead(notification: Notification): void {
+    if (notification.isRead) return;
+    this.notificationsService.markAsRead(notification.id).subscribe(() => this.loadNotifications());
+  }
+
+  markAllAsRead(): void {
+    this.notificationsService.markAllAsRead().subscribe(() => this.loadNotifications());
+  }
 
   logout(): void {
     this.authService.logout().subscribe(() => this.router.navigateByUrl('/auth/login'));
