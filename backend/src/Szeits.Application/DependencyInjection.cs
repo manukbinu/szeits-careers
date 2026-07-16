@@ -4,12 +4,15 @@ using Szeits.Application.Features.Accounts;
 using Szeits.Application.Features.Auth;
 using Szeits.Application.Features.Applications;
 using Szeits.Application.Features.Candidates;
+using Szeits.Application.Features.Dashboard;
+using Szeits.Application.Features.Deliverables;
 using Szeits.Application.Features.Departments;
 using Szeits.Application.Features.Employees;
 using Szeits.Application.Features.Interviews;
 using Szeits.Application.Features.Notifications;
 using Szeits.Application.Features.Projects;
 using Szeits.Application.Features.Skills;
+using Szeits.Application.Features.Tasks;
 using Szeits.Application.Features.Vacancies;
 
 namespace Szeits.Application;
@@ -31,6 +34,9 @@ public static class DependencyInjection
         services.AddScoped<IInterviewService, InterviewService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<IProjectService, ProjectService>();
+        services.AddScoped<ITaskService, TaskService>();
+        services.AddScoped<IDeliverableService, DeliverableService>();
+        services.AddScoped<IDashboardService, DashboardService>();
 
         return services;
     }

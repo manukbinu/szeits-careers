@@ -1,0 +1,60 @@
+.status-row,
+.progress-row,
+.deliverable-submit,
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.status-select,
+.progress-input {
+  min-width: 200px;
+}
+
+.edit-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.save-btn {
+  align-self: center;
+}
+
+.deliverable-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--surface-2);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.deliverable-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.comment-row {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--surface-2);
+
+  .comment-meta {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  p:last-child {
+    margin: 2px 0 0;
+  }
+}

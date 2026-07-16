@@ -30,6 +30,7 @@ function recruitmentNavItems(base: string): NavItem[] {
     { label: 'Applications', icon: 'assignment', route: `${base}/applications` },
     { label: 'Employees', icon: 'badge', route: `${base}/employees` },
     { label: 'Projects', icon: 'folder', route: `${base}/projects` },
+    { label: 'Tasks', icon: 'checklist', route: `${base}/tasks` },
   ];
 }
 
@@ -43,6 +44,7 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
   [RoleNames.Admin]: [{ label: 'Dashboard', icon: 'dashboard', route: '/admin' }, ...recruitmentNavItems('/admin')],
   [RoleNames.Employee]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/employee' },
+    { label: 'My tasks', icon: 'checklist', route: '/employee/tasks' },
     { label: 'My interviews', icon: 'event', route: '/employee/interviews' },
   ],
   [RoleNames.Candidate]: [

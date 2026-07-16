@@ -32,6 +32,10 @@ export type NotificationType =
   | 'DeadlineReminder'
   | 'TaskCompletion';
 
+export type TaskItemStatus = 'NotStarted' | 'InProgress' | 'Blocked' | 'ReviewPending' | 'Completed' | 'Reopened';
+export type TaskPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
+export type DeliverableStatus = 'Submitted' | 'Approved' | 'RevisionRequested';
+
 export const VACANCY_STATUSES: VacancyStatus[] = ['Draft', 'Published', 'Closed', 'Archived'];
 export const EMPLOYMENT_TYPES: EmploymentType[] = ['FullTime', 'PartTime', 'Contract', 'Internship', 'Freelance'];
 export const WORK_MODES: WorkMode[] = ['Remote', 'Hybrid', 'OnSite'];
@@ -40,6 +44,22 @@ export const PROJECT_STATUSES: ProjectStatus[] = ['Planning', 'Active', 'OnHold'
 export const ROUND_CATEGORIES: RoundCategory[] = ['Screening', 'Technical', 'HR', 'Final', 'Other'];
 export const INTERVIEW_MODES: InterviewMode[] = ['Phone', 'Video', 'InPerson'];
 export const INTERVIEW_OUTCOMES: InterviewOutcome[] = ['Pending', 'Passed', 'Failed'];
+
+export const TASK_STATUSES: TaskItemStatus[] = ['NotStarted', 'InProgress', 'Blocked', 'ReviewPending', 'Completed', 'Reopened'];
+export const TASK_PRIORITIES: TaskPriority[] = ['Low', 'Medium', 'High', 'Urgent'];
+export const DELIVERABLE_STATUSES: DeliverableStatus[] = ['Submitted', 'Approved', 'RevisionRequested'];
+
+/** Mirrors backend Szeits.Domain.Constants.TaskStatusTransitions — used client-side to disable
+ * drag targets that are guaranteed to 409, not as the source of truth (the server still
+ * enforces this on every status update). */
+export const TASK_STATUS_TRANSITIONS: Record<TaskItemStatus, TaskItemStatus[]> = {
+  NotStarted: ['InProgress'],
+  InProgress: ['Blocked', 'ReviewPending', 'Completed'],
+  Blocked: ['InProgress'],
+  ReviewPending: ['Completed', 'Reopened'],
+  Completed: ['Reopened'],
+  Reopened: ['InProgress'],
+};
 
 export const APPLICATION_PIPELINE_STATUSES: ApplicationStatus[] = [
   'Applied',

@@ -1,0 +1,39 @@
+<div class="page pipeline-page">
+  <header class="page-header">
+    <h1 class="font-display">My tasks</h1>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else {
+    <div class="board">
+      @for (column of boardColumns(); track column.status) {
+        <div class="board-column">
+          <h3>{{ humanizeEnum(column.status) }} <span class="count">{{ column.tasks.length }}</span></h3>
+          <div
+            class="board-column-body"
+            cdkDropList
+            [id]="'column-' + column.status"
+            [cdkDropListData]="column.tasks"
+            [cdkDropListConnectedTo]="connectedColumnIds()"
+            (cdkDropListDropped)="onDrop($event, column.status)"
+          >
+            @for (task of column.tasks; track task.id) {
+              <a class="glass-strong board-card" cdkDrag [routerLink]="[task.id]">
+                <p class="task-title">{{ task.title }}</p>
+                <p class="task-meta">{{ task.progressPercentage }}%<span class="priority" [class]="task.priority">{{ humanizeEnum(task.priority) }}</span></p>
+                @if (task.projectName) {
+                  <p class="task-project">{{ task.projectName }}</p>
+                }
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

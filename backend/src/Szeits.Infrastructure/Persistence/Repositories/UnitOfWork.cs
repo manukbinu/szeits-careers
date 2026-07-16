@@ -17,8 +17,9 @@ public class UnitOfWork(SzeitsDbContext context) : IUnitOfWork
     public IJobApplicationRepository Applications { get; } = new JobApplicationRepository(context);
     public IInterviewRepository Interviews { get; } = new InterviewRepository(context);
     public IProjectRepository Projects { get; } = new ProjectRepository(context);
-    public IRepository<TaskItem> Tasks { get; } = new Repository<TaskItem>(context);
-    public IRepository<Deliverable> Deliverables { get; } = new Repository<Deliverable>(context);
+    public ITaskItemRepository Tasks { get; } = new TaskItemRepository(context);
+    public IRepository<TaskComment> TaskComments { get; } = new Repository<TaskComment>(context);
+    public IDeliverableRepository Deliverables { get; } = new DeliverableRepository(context);
     public IRepository<Notification> Notifications { get; } = new Repository<Notification>(context);
     public IRepository<Skill> Skills { get; } = new Repository<Skill>(context);
     public IRepository<Country> Countries { get; } = new Repository<Country>(context);

@@ -16,8 +16,9 @@ public interface IUnitOfWork
     IJobApplicationRepository Applications { get; }
     IInterviewRepository Interviews { get; }
     IProjectRepository Projects { get; }
-    IRepository<TaskItem> Tasks { get; }
-    IRepository<Deliverable> Deliverables { get; }
+    ITaskItemRepository Tasks { get; }
+    IRepository<TaskComment> TaskComments { get; }
+    IDeliverableRepository Deliverables { get; }
     IRepository<Notification> Notifications { get; }
     IRepository<Skill> Skills { get; }
     IRepository<Country> Countries { get; }

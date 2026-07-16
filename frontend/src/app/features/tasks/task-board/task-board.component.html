@@ -1,0 +1,124 @@
+<div class="page pipeline-page">
+  <header class="page-header">
+    <h1 class="font-display">Task board</h1>
+    <div class="page-header-actions">
+      <mat-form-field appearance="outline" class="board-filter">
+        <mat-label>Project</mat-label>
+        <mat-select [formControl]="projectFilter">
+          <mat-option [value]="null">All projects</mat-option>
+          @for (project of projects(); track project.id) {
+            <mat-option [value]="project.id">{{ project.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="board-filter">
+        <mat-label>Assignee</mat-label>
+        <mat-select [formControl]="assigneeFilter">
+          <mat-option [value]="null">All employees</mat-option>
+          @for (employee of employees(); track employee.id) {
+            <mat-option [value]="employee.id">{{ employee.fullName }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </header>
+
+  <section class="glass-strong panel">
+    <h2>Assign a task</h2>
+
+    <form [formGroup]="createForm" (ngSubmit)="createTask()" class="create-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <input matInput formControlName="description" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Project</mat-label>
+        <mat-select formControlName="projectId">
+          <mat-option [value]="null">No project</mat-option>
+          @for (project of projects(); track project.id) {
+            <mat-option [value]="project.id">{{ project.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Assign to</mat-label>
+        <mat-select formControlName="assignedToEmployeeId">
+          @for (employee of employees(); track employee.id) {
+            <mat-option [value]="employee.id">{{ employee.fullName }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority">
+          @for (priority of priorities; track priority) {
+            <mat-option [value]="priority">{{ humanizeEnum(priority) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Due date</mat-label>
+        <input matInput type="date" formControlName="dueDate" />
+      </mat-form-field>
+
+      <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isCreating()">
+        @if (isCreating()) {
+          <mat-spinner diameter="20" />
+        } @else {
+          <ng-container>
+            <mat-icon>add</mat-icon>
+            Assign task
+          </ng-container>
+        }
+      </button>
+    </form>
+
+    @if (createError()) {
+      <p class="error-banner">{{ createError() }}</p>
+    }
+  </section>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else {
+    <div class="board">
+      @for (column of boardColumns(); track column.status) {
+        <div class="board-column">
+          <h3>{{ humanizeEnum(column.status) }} <span class="count">{{ column.tasks.length }}</span></h3>
+          <div
+            class="board-column-body"
+            cdkDropList
+            [id]="'column-' + column.status"
+            [cdkDropListData]="column.tasks"
+            [cdkDropListConnectedTo]="connectedColumnIds()"
+            (cdkDropListDropped)="onDrop($event, column.status)"
+          >
+            @for (task of column.tasks; track task.id) {
+              <a class="glass-strong board-card" cdkDrag [routerLink]="[task.id]">
+                <p class="task-title">{{ task.title }}</p>
+                <p class="task-meta">{{ task.assignedToEmployeeName }}<span class="priority" [class]="task.priority">{{ humanizeEnum(task.priority) }}</span></p>
+                @if (task.projectName) {
+                  <p class="task-project">{{ task.projectName }}</p>
+                }
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

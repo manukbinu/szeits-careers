@@ -1,0 +1,100 @@
+.pipeline-page {
+  max-width: 100%;
+}
+
+.board-filter {
+  min-width: 220px;
+}
+
+.create-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.create-btn {
+  align-self: center;
+}
+
+.board {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.board-column {
+  flex: 0 0 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  h3 {
+    margin: 0;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+
+    .count {
+      background: var(--surface-2);
+      border-radius: 9999px;
+      padding: 1px 8px;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.board-column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 80px;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+}
+
+.board-card {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: var(--foreground);
+  cursor: grab;
+
+  .task-title {
+    margin: 0 0 2px;
+    font-weight: 600;
+  }
+
+  .task-meta {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .task-project {
+    margin: 4px 0 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .priority {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background: var(--surface-2);
+
+    &.High,
+    &.Urgent {
+      background: color-mix(in srgb, var(--warn) 20%, transparent);
+      color: var(--warn);
+    }
+  }
+}

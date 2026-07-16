@@ -103,6 +103,14 @@ export const routes: Routes = [
         path: 'projects',
         loadComponent: () => import('./features/projects/project-list/project-list.component').then((m) => m.ProjectListComponent),
       },
+      {
+        path: 'tasks',
+        loadComponent: () => import('./features/tasks/task-board/task-board.component').then((m) => m.TaskBoardComponent),
+      },
+      {
+        path: 'tasks/:id',
+        loadComponent: () => import('./features/tasks/task-detail/task-detail.component').then((m) => m.TaskDetailComponent),
+      },
     ],
   },
   {
@@ -159,6 +167,14 @@ export const routes: Routes = [
       {
         path: 'projects',
         loadComponent: () => import('./features/projects/project-list/project-list.component').then((m) => m.ProjectListComponent),
+      },
+      {
+        path: 'tasks',
+        loadComponent: () => import('./features/tasks/task-board/task-board.component').then((m) => m.TaskBoardComponent),
+      },
+      {
+        path: 'tasks/:id',
+        loadComponent: () => import('./features/tasks/task-detail/task-detail.component').then((m) => m.TaskDetailComponent),
       },
     ],
   },
@@ -221,6 +237,14 @@ export const routes: Routes = [
         path: 'projects',
         loadComponent: () => import('./features/projects/project-list/project-list.component').then((m) => m.ProjectListComponent),
       },
+      {
+        path: 'tasks',
+        loadComponent: () => import('./features/tasks/task-board/task-board.component').then((m) => m.TaskBoardComponent),
+      },
+      {
+        path: 'tasks/:id',
+        loadComponent: () => import('./features/tasks/task-detail/task-detail.component').then((m) => m.TaskDetailComponent),
+      },
     ],
   },
   {
@@ -232,6 +256,14 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('./features/dashboard/employee/employee-dashboard.component').then((m) => m.EmployeeDashboardComponent),
+      },
+      {
+        path: 'tasks',
+        loadComponent: () => import('./features/tasks/my-tasks-board/my-tasks-board.component').then((m) => m.MyTasksBoardComponent),
+      },
+      {
+        path: 'tasks/:id',
+        loadComponent: () => import('./features/tasks/task-detail/task-detail.component').then((m) => m.TaskDetailComponent),
       },
       {
         path: 'interviews',

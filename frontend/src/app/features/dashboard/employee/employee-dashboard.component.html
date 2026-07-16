@@ -3,21 +3,19 @@
 
 <div class="stat-grid">
   <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
+    <div class="stat-value text-gradient">{{ stats()?.activeTasks ?? '—' }}</div>
     <div class="stat-label">Active tasks</div>
   </div>
   <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
+    <div class="stat-value text-gradient">{{ stats()?.completedTasks ?? '—' }}</div>
     <div class="stat-label">Completed tasks</div>
   </div>
   <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
+    <div class="stat-value text-gradient">{{ stats()?.upcomingDeadlines ?? '—' }}</div>
     <div class="stat-label">Upcoming deadlines</div>
   </div>
   <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
+    <div class="stat-value text-gradient">{{ stats() ? stats()!.productivityScore + '%' : '—' }}</div>
     <div class="stat-label">Productivity score</div>
   </div>
 </div>
-
-<p class="placeholder-note">Task management arrives in Phase 3.</p>

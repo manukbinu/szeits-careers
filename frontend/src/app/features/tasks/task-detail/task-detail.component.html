@@ -1,0 +1,201 @@
+<div class="page">
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (task(); as task) {
+    <header class="page-header">
+      <div>
+        <h1 class="font-display">{{ task.title }}</h1>
+        <p class="subtitle">
+          {{ task.assignedToEmployeeName }} &middot; <sz-status-badge [status]="task.status" /> &middot; {{ humanizeEnum(task.priority) }} priority
+        </p>
+      </div>
+      <div class="page-header-actions">
+        <a mat-button [routerLink]="['..']">Back to board</a>
+      </div>
+    </header>
+
+    <section class="glass-strong panel">
+      <h2>Status</h2>
+      <div class="status-row">
+        <mat-form-field appearance="outline" class="status-select">
+          <mat-label>Move to</mat-label>
+          <mat-select [formControl]="newStatus">
+            @for (status of legalNextStatuses(); track status) {
+              <mat-option [value]="status">{{ humanizeEnum(status) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <button mat-flat-button class="btn-primary" type="button" [disabled]="!newStatus.value" (click)="updateStatus()">Update status</button>
+      </div>
+      @if (statusError()) {
+        <p class="error-banner">{{ statusError() }}</p>
+      }
+
+      <div *appHasPermission="'tasks.updateOwnStatus'" class="progress-row">
+        <mat-form-field appearance="outline" class="progress-input">
+          <mat-label>Progress %</mat-label>
+          <input matInput type="number" min="0" max="100" [formControl]="progressControl" />
+        </mat-form-field>
+        <button mat-stroked-button type="button" (click)="updateProgress()">Save progress</button>
+      </div>
+    </section>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <section *appHasPermission="'tasks.edit'" class="glass-strong panel">
+      <h2>Task details</h2>
+
+      <form [formGroup]="editForm" (ngSubmit)="saveEdits()" class="edit-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <input matInput formControlName="description" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Expected output</mat-label>
+          <input matInput formControlName="expectedOutput" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Project</mat-label>
+          <mat-select formControlName="projectId">
+            <mat-option [value]="null">No project</mat-option>
+            @for (project of projects(); track project.id) {
+              <mat-option [value]="project.id">{{ project.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Assigned to</mat-label>
+          <mat-select formControlName="assignedToEmployeeId">
+            @for (employee of employees(); track employee.id) {
+              <mat-option [value]="employee.id">{{ employee.fullName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Priority</mat-label>
+          <mat-select formControlName="priority">
+            @for (priority of priorities; track priority) {
+              <mat-option [value]="priority">{{ humanizeEnum(priority) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Start date</mat-label>
+          <input matInput type="date" formControlName="startDate" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Due date</mat-label>
+          <input matInput type="date" formControlName="dueDate" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estimated hours</mat-label>
+          <input matInput type="number" formControlName="estimatedHours" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Actual hours</mat-label>
+          <input matInput type="number" formControlName="actualHours" />
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" class="btn-primary shine save-btn" [disabled]="isSaving()">
+          @if (isSaving()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Save changes
+          }
+        </button>
+      </form>
+    </section>
+
+    @if (!(sessionStore.hasPermission('tasks.edit'))) {
+      <section class="glass panel">
+        <h2>Description</h2>
+        <p>{{ task.description }}</p>
+        @if (task.expectedOutput) {
+          <p class="subtitle">Expected output: {{ task.expectedOutput }}</p>
+        }
+      </section>
+    }
+
+    <section class="glass panel">
+      <h2>Deliverables</h2>
+
+      @for (deliverable of task.deliverables; track deliverable.id) {
+        <div class="deliverable-row">
+          <div>
+            <a [href]="downloadUrl(deliverable.id)" target="_blank" rel="noopener">{{ deliverable.fileName }}</a>
+            <span class="subtitle"> v{{ deliverable.version }} &middot; {{ deliverable.submittedByEmployeeName }} &middot; <sz-status-badge [status]="deliverable.status" /></span>
+            @if (deliverable.reviewNotes) {
+              <p class="subtitle">Review notes: {{ deliverable.reviewNotes }}</p>
+            }
+          </div>
+          @if (deliverable.status === 'Submitted') {
+            <div *appHasPermission="'deliverables.review'" class="deliverable-actions">
+              <button mat-stroked-button type="button" (click)="approveDeliverable(deliverable.id)">Approve</button>
+              <button mat-stroked-button color="warn" type="button" (click)="requestRevision(deliverable.id)">Request revision</button>
+            </div>
+          }
+        </div>
+      }
+      @if (task.deliverables.length === 0) {
+        <p class="empty-state">No deliverables submitted yet.</p>
+      }
+
+      <div *appHasPermission="'deliverables.submit'" class="deliverable-submit">
+        <mat-form-field appearance="outline">
+          <mat-label>Description (optional)</mat-label>
+          <input matInput [formControl]="deliverableDescription" />
+        </mat-form-field>
+        <sz-file-upload
+          label="Drop a deliverable file or click to choose"
+          [accept]="deliverableAccept"
+          [allowedExtensions]="deliverableExtensions"
+          [maxSizeBytes]="deliverableMaxSizeBytes"
+          (fileSelected)="submitDeliverable($event)"
+        />
+        @if (deliverableError()) {
+          <p class="error-banner">{{ deliverableError() }}</p>
+        }
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <h2>Comments</h2>
+
+      @for (comment of task.comments; track comment.id) {
+        <div class="comment-row">
+          <p class="comment-meta">{{ comment.authorUserName }}</p>
+          <p>{{ comment.commentText }}</p>
+        </div>
+      }
+      @if (task.comments.length === 0) {
+        <p class="empty-state">No comments yet.</p>
+      }
+
+      <div *appHasPermission="'tasks.comment'" class="comment-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Add a comment</mat-label>
+          <input matInput [formControl]="commentControl" />
+        </mat-form-field>
+        <button mat-stroked-button type="button" [disabled]="commentControl.invalid" (click)="addComment()">Post</button>
+        @if (commentError()) {
+          <p class="error-banner">{{ commentError() }}</p>
+        }
+      </div>
+    </section>
+  }
+</div>
