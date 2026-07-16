@@ -1,0 +1,104 @@
+<div class="page">
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (employee(); as employee) {
+    <header class="page-header">
+      <div>
+        <h1 class="font-display">{{ employee.fullName }}</h1>
+        <p class="subtitle">{{ employee.employeeCode }} &middot; {{ employee.jobTitle }} &middot; <sz-status-badge [status]="employee.employmentStatus" /></p>
+      </div>
+      <div class="page-header-actions">
+        <a mat-button [routerLink]="['..']">All employees</a>
+        @if (employee.employmentStatus !== 'Terminated') {
+          <button mat-stroked-button color="warn" (click)="terminate()">Terminate</button>
+        }
+      </div>
+    </header>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <section class="glass-strong panel">
+      <h2>Employment details</h2>
+
+      <form [formGroup]="form" (ngSubmit)="save()" class="edit-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Job title</mat-label>
+          <input matInput formControlName="jobTitle" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Department</mat-label>
+          <mat-select formControlName="departmentId">
+            @for (department of departments(); track department.id) {
+              <mat-option [value]="department.id">{{ department.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Manager</mat-label>
+          <mat-select formControlName="managerId">
+            <mat-option [value]="null">No manager</mat-option>
+            @for (manager of managers(); track manager.id) {
+              @if (manager.id !== employee.id) {
+                <mat-option [value]="manager.id">{{ manager.fullName }}</mat-option>
+              }
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Employment type</mat-label>
+          <mat-select formControlName="employmentType">
+            @for (type of employmentTypes; track type) {
+              <mat-option [value]="type">{{ humanizeEnum(type) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Work mode</mat-label>
+          <mat-select formControlName="workMode">
+            @for (mode of workModes; track mode) {
+              <mat-option [value]="mode">{{ humanizeEnum(mode) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Employment status</mat-label>
+          <mat-select formControlName="employmentStatus">
+            @for (status of employmentStatuses; track status) {
+              <mat-option [value]="status">{{ humanizeEnum(status) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Work email</mat-label>
+          <input matInput type="email" formControlName="workEmail" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Base salary</mat-label>
+          <input matInput type="number" formControlName="baseSalary" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Salary currency</mat-label>
+          <input matInput formControlName="salaryCurrency" placeholder="AED" />
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" class="btn-primary shine save-btn" [disabled]="isSaving()">
+          @if (isSaving()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Save changes
+          }
+        </button>
+      </form>
+    </section>
+  }
+</div>

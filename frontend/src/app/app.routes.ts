@@ -95,6 +95,14 @@ export const routes: Routes = [
         path: 'employees',
         loadComponent: () => import('./features/employees/employee-list/employee-list.component').then((m) => m.EmployeeListComponent),
       },
+      {
+        path: 'employees/:id',
+        loadComponent: () => import('./features/employees/employee-detail/employee-detail.component').then((m) => m.EmployeeDetailComponent),
+      },
+      {
+        path: 'projects',
+        loadComponent: () => import('./features/projects/project-list/project-list.component').then((m) => m.ProjectListComponent),
+      },
     ],
   },
   {
@@ -143,6 +151,14 @@ export const routes: Routes = [
       {
         path: 'employees',
         loadComponent: () => import('./features/employees/employee-list/employee-list.component').then((m) => m.EmployeeListComponent),
+      },
+      {
+        path: 'employees/:id',
+        loadComponent: () => import('./features/employees/employee-detail/employee-detail.component').then((m) => m.EmployeeDetailComponent),
+      },
+      {
+        path: 'projects',
+        loadComponent: () => import('./features/projects/project-list/project-list.component').then((m) => m.ProjectListComponent),
       },
     ],
   },
@@ -196,6 +212,14 @@ export const routes: Routes = [
       {
         path: 'employees',
         loadComponent: () => import('./features/employees/employee-list/employee-list.component').then((m) => m.EmployeeListComponent),
+      },
+      {
+        path: 'employees/:id',
+        loadComponent: () => import('./features/employees/employee-detail/employee-detail.component').then((m) => m.EmployeeDetailComponent),
+      },
+      {
+        path: 'projects',
+        loadComponent: () => import('./features/projects/project-list/project-list.component').then((m) => m.ProjectListComponent),
       },
     ],
   },

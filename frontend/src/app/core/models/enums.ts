@@ -18,6 +18,7 @@ export type ApplicationStatus =
   | 'Withdrawn';
 
 export type EmploymentStatus = 'Active' | 'OnLeave' | 'Terminated' | 'Resigned';
+export type ProjectStatus = 'Planning' | 'Active' | 'OnHold' | 'Completed' | 'Cancelled';
 export type RoundCategory = 'Screening' | 'Technical' | 'HR' | 'Final' | 'Other';
 export type InterviewMode = 'Phone' | 'Video' | 'InPerson';
 export type InterviewStatus = 'Scheduled' | 'Completed' | 'Cancelled' | 'Rescheduled' | 'NoShow';
@@ -34,6 +35,8 @@ export type NotificationType =
 export const VACANCY_STATUSES: VacancyStatus[] = ['Draft', 'Published', 'Closed', 'Archived'];
 export const EMPLOYMENT_TYPES: EmploymentType[] = ['FullTime', 'PartTime', 'Contract', 'Internship', 'Freelance'];
 export const WORK_MODES: WorkMode[] = ['Remote', 'Hybrid', 'OnSite'];
+export const EMPLOYMENT_STATUSES: EmploymentStatus[] = ['Active', 'OnLeave', 'Terminated', 'Resigned'];
+export const PROJECT_STATUSES: ProjectStatus[] = ['Planning', 'Active', 'OnHold', 'Completed', 'Cancelled'];
 export const ROUND_CATEGORIES: RoundCategory[] = ['Screening', 'Technical', 'HR', 'Final', 'Other'];
 export const INTERVIEW_MODES: InterviewMode[] = ['Phone', 'Video', 'InPerson'];
 export const INTERVIEW_OUTCOMES: InterviewOutcome[] = ['Pending', 'Passed', 'Failed'];

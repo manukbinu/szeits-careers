@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
+import { RouterLink } from '@angular/router';
 import { EmploymentType, WorkMode, EMPLOYMENT_TYPES, WORK_MODES, humanizeEnum } from '../../../core/models/enums';
 import { ProblemDetails } from '../../../core/models/problem-details.model';
 import { Department } from '../../departments/department.model';
@@ -26,6 +27,7 @@ import { EmployeesService } from '../employees.service';
     MatIconModule,
     MatProgressSpinnerModule,
     MatTableModule,
+    RouterLink,
   ],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.scss',

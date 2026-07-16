@@ -124,6 +124,48 @@ public class EmployeeService(
         return ToDto(withDetails!);
     }
 
+    public async Task<EmployeeDto> GetByIdAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var employee = await unitOfWork.Employees.GetByIdWithDetailsAsync(id, cancellationToken)
+            ?? throw new NotFoundException(nameof(Employee), id);
+        return ToDto(employee);
+    }
+
+    public async Task<EmployeeDto> UpdateAsync(long id, UpdateEmployeeRequest request, CancellationToken cancellationToken = default)
+    {
+        var employee = await unitOfWork.Employees.GetByIdAsync(id, cancellationToken)
+            ?? throw new NotFoundException(nameof(Employee), id);
+
+        await EnsureDepartmentAndManagerExistAsync(request.DepartmentId, request.ManagerId, cancellationToken);
+
+        employee.JobTitle = request.JobTitle;
+        employee.DepartmentId = request.DepartmentId;
+        employee.ManagerId = request.ManagerId;
+        employee.EmploymentType = request.EmploymentType;
+        employee.WorkMode = request.WorkMode;
+        employee.EmploymentStatus = request.EmploymentStatus;
+        employee.CountryId = request.CountryId;
+        employee.TimeZoneId = request.TimeZoneId;
+        employee.WorkEmail = request.WorkEmail;
+        employee.BaseSalary = request.BaseSalary;
+        employee.SalaryCurrency = request.SalaryCurrency;
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return await GetByIdAsync(id, cancellationToken);
+    }
+
+    public async Task<EmployeeDto> TerminateAsync(long id, TerminateEmployeeRequest request, CancellationToken cancellationToken = default)
+    {
+        var employee = await unitOfWork.Employees.GetByIdAsync(id, cancellationToken)
+            ?? throw new NotFoundException(nameof(Employee), id);
+
+        employee.EmploymentStatus = EmploymentStatus.Terminated;
+        employee.TerminationDate = request.TerminationDate;
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return await GetByIdAsync(id, cancellationToken);
+    }
+
     private async Task EnsureDepartmentAndManagerExistAsync(long departmentId, long? managerId, CancellationToken cancellationToken)
     {
         if (await unitOfWork.Departments.GetByIdAsync(departmentId, cancellationToken) is null)
@@ -144,6 +186,7 @@ public class EmployeeService(
 
     private static EmployeeDto ToDto(Employee e) => new(
         e.Id, e.EmployeeCode, $"{e.User.FirstName} {e.User.LastName}", e.User.Email, e.JobTitle,
-        e.DepartmentId, e.Department.Name, e.EmploymentType, e.WorkMode, e.HireDate, e.EmploymentStatus,
-        e.ManagerId, e.Manager is null ? null : $"{e.Manager.User.FirstName} {e.Manager.User.LastName}");
+        e.DepartmentId, e.Department.Name, e.EmploymentType, e.WorkMode, e.HireDate, e.TerminationDate, e.EmploymentStatus,
+        e.ManagerId, e.Manager is null ? null : $"{e.Manager.User.FirstName} {e.Manager.User.LastName}",
+        e.CountryId, e.TimeZoneId, e.WorkEmail, e.BaseSalary, e.SalaryCurrency);
 }

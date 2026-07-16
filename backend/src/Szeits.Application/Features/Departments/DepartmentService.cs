@@ -9,16 +9,13 @@ public class DepartmentService(IUnitOfWork unitOfWork) : IDepartmentService
 {
     public async Task<IReadOnlyList<DepartmentDto>> GetAllAsync(bool includeInactive, CancellationToken cancellationToken = default)
     {
-        var departments = includeInactive
-            ? await unitOfWork.Departments.ListAsync(cancellationToken: cancellationToken)
-            : await unitOfWork.Departments.ListAsync(d => d.IsActive, cancellationToken: cancellationToken);
-
-        return departments.OrderBy(d => d.Name).Select(ToDto).ToList();
+        var departments = await unitOfWork.Departments.GetAllWithDetailsAsync(includeInactive, cancellationToken);
+        return departments.Select(ToDto).ToList();
     }
 
     public async Task<DepartmentDto> GetByIdAsync(long id, CancellationToken cancellationToken = default)
     {
-        var department = await GetOrThrowAsync(id, cancellationToken);
+        var department = await GetWithDetailsOrThrowAsync(id, cancellationToken);
         return ToDto(department);
     }
 
@@ -27,16 +24,19 @@ public class DepartmentService(IUnitOfWork unitOfWork) : IDepartmentService
         if (await unitOfWork.Departments.AnyAsync(d => d.Name == request.Name, cancellationToken))
             throw new ConflictException($"A department named '{request.Name}' already exists.");
 
+        await EnsureManagerExistsAsync(request.ManagerEmployeeId, cancellationToken);
+
         var department = new Department
         {
             Name = request.Name,
             Description = request.Description,
+            ManagerEmployeeId = request.ManagerEmployeeId,
             IsActive = true,
         };
         await unitOfWork.Departments.AddAsync(department, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return ToDto(department);
+        return await GetByIdAsync(department.Id, cancellationToken);
     }
 
     public async Task<DepartmentDto> UpdateAsync(long id, UpdateDepartmentRequest request, CancellationToken cancellationToken = default)
@@ -46,11 +46,14 @@ public class DepartmentService(IUnitOfWork unitOfWork) : IDepartmentService
         if (department.Name != request.Name && await unitOfWork.Departments.AnyAsync(d => d.Name == request.Name, cancellationToken))
             throw new ConflictException($"A department named '{request.Name}' already exists.");
 
+        await EnsureManagerExistsAsync(request.ManagerEmployeeId, cancellationToken);
+
         department.Name = request.Name;
         department.Description = request.Description;
+        department.ManagerEmployeeId = request.ManagerEmployeeId;
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return ToDto(department);
+        return await GetByIdAsync(id, cancellationToken);
     }
 
     public async Task DeactivateAsync(long id, CancellationToken cancellationToken = default)
@@ -67,10 +70,22 @@ public class DepartmentService(IUnitOfWork unitOfWork) : IDepartmentService
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
+    private async Task EnsureManagerExistsAsync(long? managerEmployeeId, CancellationToken cancellationToken)
+    {
+        if (managerEmployeeId is not null && await unitOfWork.Employees.GetByIdAsync(managerEmployeeId.Value, cancellationToken) is null)
+            throw new NotFoundException(nameof(Employee), managerEmployeeId.Value);
+    }
+
     private async Task<Department> GetOrThrowAsync(long id, CancellationToken cancellationToken) =>
         await unitOfWork.Departments.GetByIdAsync(id, cancellationToken)
             ?? throw new NotFoundException(nameof(Department), id);
 
-    private static DepartmentDto ToDto(Department department) =>
-        new(department.Id, department.Name, department.Description, department.IsActive);
+    private async Task<Department> GetWithDetailsOrThrowAsync(long id, CancellationToken cancellationToken) =>
+        await unitOfWork.Departments.GetByIdWithDetailsAsync(id, cancellationToken)
+            ?? throw new NotFoundException(nameof(Department), id);
+
+    private static DepartmentDto ToDto(Department department) => new(
+        department.Id, department.Name, department.Description, department.IsActive,
+        department.ManagerEmployeeId,
+        department.ManagerEmployee is null ? null : $"{department.ManagerEmployee.User.FirstName} {department.ManagerEmployee.User.LastName}");
 }

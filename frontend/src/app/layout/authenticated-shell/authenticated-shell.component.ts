@@ -29,6 +29,7 @@ function recruitmentNavItems(base: string): NavItem[] {
     { label: 'Candidates', icon: 'people', route: `${base}/candidates` },
     { label: 'Applications', icon: 'assignment', route: `${base}/applications` },
     { label: 'Employees', icon: 'badge', route: `${base}/employees` },
+    { label: 'Projects', icon: 'folder', route: `${base}/projects` },
   ];
 }
 

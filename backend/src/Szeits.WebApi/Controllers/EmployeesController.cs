@@ -16,7 +16,7 @@ public class EmployeesController(IEmployeeService employeeService) : ControllerB
     public async Task<ActionResult<EmployeeDto>> DirectAdd(DirectAddEmployeeRequest request, CancellationToken cancellationToken)
     {
         var employee = await employeeService.DirectAddAsync(request, cancellationToken);
-        return CreatedAtAction(nameof(GetAll), employee);
+        return CreatedAtAction(nameof(GetById), new { id = employee.Id }, employee);
     }
 
     [HttpGet]
@@ -25,5 +25,29 @@ public class EmployeesController(IEmployeeService employeeService) : ControllerB
     {
         var employees = await employeeService.GetAllAsync(cancellationToken);
         return Ok(employees);
+    }
+
+    [HttpGet("{id:long}")]
+    [Authorize(Policy = PermissionCodes.EmployeesView)]
+    public async Task<ActionResult<EmployeeDto>> GetById(long id, CancellationToken cancellationToken)
+    {
+        var employee = await employeeService.GetByIdAsync(id, cancellationToken);
+        return Ok(employee);
+    }
+
+    [HttpPut("{id:long}")]
+    [Authorize(Policy = PermissionCodes.EmployeesEdit)]
+    public async Task<ActionResult<EmployeeDto>> Update(long id, UpdateEmployeeRequest request, CancellationToken cancellationToken)
+    {
+        var employee = await employeeService.UpdateAsync(id, request, cancellationToken);
+        return Ok(employee);
+    }
+
+    [HttpPut("{id:long}/terminate")]
+    [Authorize(Policy = PermissionCodes.EmployeesTerminate)]
+    public async Task<ActionResult<EmployeeDto>> Terminate(long id, TerminateEmployeeRequest request, CancellationToken cancellationToken)
+    {
+        var employee = await employeeService.TerminateAsync(id, request, cancellationToken);
+        return Ok(employee);
     }
 }

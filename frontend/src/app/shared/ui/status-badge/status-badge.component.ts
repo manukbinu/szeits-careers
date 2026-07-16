@@ -21,6 +21,10 @@ const TONE_BY_STATUS: Record<string, BadgeTone> = {
   Joined: 'positive',
   Rejected: 'negative',
   Withdrawn: 'neutral',
+  Active: 'positive',
+  OnLeave: 'warning',
+  Terminated: 'negative',
+  Resigned: 'neutral',
 };
 
 @Component({

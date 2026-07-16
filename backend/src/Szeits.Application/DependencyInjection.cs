@@ -8,6 +8,7 @@ using Szeits.Application.Features.Departments;
 using Szeits.Application.Features.Employees;
 using Szeits.Application.Features.Interviews;
 using Szeits.Application.Features.Notifications;
+using Szeits.Application.Features.Projects;
 using Szeits.Application.Features.Skills;
 using Szeits.Application.Features.Vacancies;
 
@@ -29,6 +30,7 @@ public static class DependencyInjection
         services.AddScoped<IEmployeeService, EmployeeService>();
         services.AddScoped<IInterviewService, InterviewService>();
         services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<IProjectService, ProjectService>();
 
         return services;
     }

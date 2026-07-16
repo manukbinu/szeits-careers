@@ -11,10 +11,11 @@ public interface IUnitOfWork
     IRefreshTokenRepository RefreshTokens { get; }
     ICandidateRepository Candidates { get; }
     IEmployeeRepository Employees { get; }
-    IRepository<Department> Departments { get; }
+    IDepartmentRepository Departments { get; }
     IVacancyRepository Vacancies { get; }
     IJobApplicationRepository Applications { get; }
     IInterviewRepository Interviews { get; }
+    IProjectRepository Projects { get; }
     IRepository<TaskItem> Tasks { get; }
     IRepository<Deliverable> Deliverables { get; }
     IRepository<Notification> Notifications { get; }

@@ -13,9 +13,15 @@ public record EmployeeDto(
     EmploymentType EmploymentType,
     WorkMode WorkMode,
     DateOnly HireDate,
+    DateOnly? TerminationDate,
     EmploymentStatus EmploymentStatus,
     long? ManagerId,
-    string? ManagerName);
+    string? ManagerName,
+    long? CountryId,
+    long? TimeZoneId,
+    string? WorkEmail,
+    decimal? BaseSalary,
+    string? SalaryCurrency);
 
 public record EmployeeListItemDto(
     long Id,
@@ -44,3 +50,18 @@ public record ConvertToEmployeeRequest(
     WorkMode WorkMode,
     DateOnly HireDate,
     long? ManagerId);
+
+public record UpdateEmployeeRequest(
+    string JobTitle,
+    long DepartmentId,
+    long? ManagerId,
+    EmploymentType EmploymentType,
+    WorkMode WorkMode,
+    EmploymentStatus EmploymentStatus,
+    long? CountryId,
+    long? TimeZoneId,
+    string? WorkEmail,
+    decimal? BaseSalary,
+    string? SalaryCurrency);
+
+public record TerminateEmployeeRequest(DateOnly TerminationDate, string? Reason);
