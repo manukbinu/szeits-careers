@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Szeits.Application.Common.Interfaces;
+using Szeits.Infrastructure.BackgroundJobs;
 using Szeits.Infrastructure.Email;
 using Szeits.Infrastructure.Files;
 using Szeits.Infrastructure.Identity;
@@ -44,10 +45,8 @@ public static class DependencyInjection
         services.Configure<FileStorageSettings>(configuration.GetSection(FileStorageSettings.SectionName));
         services.AddScoped<IFileStorageService, LocalDiskFileStorageService>();
 
-        // Stub for now — swapping to a real AI-based engine is a one-line change here, no
-        // caller changes anywhere in Application or WebApi. See plan: "build pipeline now,
-        // choose engine later".
-        services.AddScoped<IResumeParser, StubResumeParser>();
+        services.Configure<AnthropicSettings>(configuration.GetSection(AnthropicSettings.SectionName));
+        services.AddScoped<IResumeParser, AnthropicResumeParser>();
 
         // PDFsharp's cross-platform core package does no OS font enumeration on its own and
         // throws without an explicit resolver — see SystemFontResolver's doc comment.
@@ -58,6 +57,9 @@ public static class DependencyInjection
         services.AddScoped<ICsvExportService, CsvExportService>();
 
         services.AddScoped<DbInitializer>();
+
+        services.Configure<DeadlineReminderSettings>(configuration.GetSection(DeadlineReminderSettings.SectionName));
+        services.AddHostedService<DeadlineReminderService>();
 
         return services;
     }

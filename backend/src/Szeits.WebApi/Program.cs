@@ -48,6 +48,15 @@ if (string.IsNullOrWhiteSpace(jwtSettings.Secret))
         "development, or the Jwt__Secret environment variable in production.");
 }
 
+var anthropicSettings = builder.Configuration.GetSection(Szeits.Infrastructure.ResumeParsing.AnthropicSettings.SectionName)
+    .Get<Szeits.Infrastructure.ResumeParsing.AnthropicSettings>();
+if (string.IsNullOrWhiteSpace(anthropicSettings?.ApiKey))
+{
+    throw new InvalidOperationException(
+        "Anthropic:ApiKey is not configured. Set it via 'dotnet user-secrets set Anthropic:ApiKey <value>' in " +
+        "development, or the Anthropic__ApiKey environment variable in production.");
+}
+
 builder.Services
     .AddAuthentication(options =>
     {

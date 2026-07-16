@@ -14,14 +14,7 @@ public partial class StubResumeParser : IResumeParser
 {
     public Task<ResumeParseResult> ParseAsync(Stream fileContent, string fileName, string contentType, CancellationToken cancellationToken = default)
     {
-        var extension = Path.GetExtension(fileName).ToLowerInvariant();
-
-        var rawText = extension switch
-        {
-            ".pdf" => PdfTextExtractor.ExtractText(fileContent),
-            ".docx" => DocxTextExtractor.ExtractText(fileContent),
-            _ => string.Empty, // .doc (legacy binary) unsupported for now
-        };
+        var rawText = ResumeTextExtractor.Extract(fileName, fileContent);
 
         var result = new ResumeParseResult
         {
