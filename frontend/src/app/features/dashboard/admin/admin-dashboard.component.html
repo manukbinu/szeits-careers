@@ -2,20 +2,8 @@
 <p class="subtitle">Admin overview — recruitment and employee management.</p>
 
 <div class="stat-grid">
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Active vacancies</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Total applications</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">{{ stats()?.activeTasks ?? '—' }}</div>
-    <div class="stat-label">Active tasks</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">{{ stats()?.completedTasks ?? '—' }}</div>
-    <div class="stat-label">Completed tasks</div>
-  </div>
+  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" />
+  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" />
+  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" />
+  <sz-stat-card [value]="report()?.completedTasks" label="Completed tasks" />
 </div>

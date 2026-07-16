@@ -1,0 +1,39 @@
+@if (report(); as r) {
+  <h1 class="font-display welcome">{{ r.fullName }}</h1>
+  <p class="subtitle">{{ r.jobTitle }} · {{ r.departmentName }}{{ r.countryName ? ' · ' + r.countryName : '' }}</p>
+
+  <div class="stat-grid">
+    <sz-stat-card [value]="r.assignedTasks" label="Assigned tasks" />
+    <sz-stat-card [value]="r.completedTasks" label="Completed tasks" />
+    <sz-stat-card [value]="r.pendingTasks" label="Pending tasks" />
+    <sz-stat-card [value]="r.delayedTasks" label="Delayed tasks" />
+    <sz-stat-card [value]="r.averageCompletionDays ?? '—'" label="Avg. completion days" />
+    <sz-stat-card [value]="r.productivityScore + '%'" label="Productivity score" />
+  </div>
+
+  <div class="chart-grid">
+    <div class="glass chart-card">
+      <h2>Weekly completion trend</h2>
+      @if (weeklyTrendChart(); as data) {
+        <div class="chart-canvas">
+          <canvas baseChart [type]="'bar'" [data]="data" [options]="chartOptions()"></canvas>
+        </div>
+      }
+    </div>
+
+    <div class="glass chart-card">
+      <h2>Monthly completion trend</h2>
+      @if (monthlyTrendChart(); as data) {
+        <div class="chart-canvas">
+          <canvas baseChart [type]="'bar'" [data]="data" [options]="chartOptions()"></canvas>
+        </div>
+      }
+    </div>
+  </div>
+
+  <button mat-stroked-button *appHasPermission="'reports.export'" (click)="export()">
+    <mat-icon>picture_as_pdf</mat-icon> Export as PDF
+  </button>
+} @else {
+  <p class="subtitle">No performance data available.</p>
+}

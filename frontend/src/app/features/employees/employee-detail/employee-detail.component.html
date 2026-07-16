@@ -9,6 +9,7 @@
       </div>
       <div class="page-header-actions">
         <a mat-button [routerLink]="['..']">All employees</a>
+        <a mat-stroked-button [routerLink]="['performance']" *appHasPermission="'reports.viewAllPerformance'">View performance</a>
         @if (employee.employmentStatus !== 'Terminated') {
           <button mat-stroked-button color="warn" (click)="terminate()">Terminate</button>
         }

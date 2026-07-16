@@ -26,9 +26,9 @@ public class PdfExportService : IPdfExportService
         double pageWidth = page.Width.Point;
         double pageHeight = page.Height.Point;
 
-        var titleFont = new XFont("Arial", 16, XFontStyleEx.Bold);
-        var headerFont = new XFont("Arial", 10, XFontStyleEx.Bold);
-        var bodyFont = new XFont("Arial", 9, XFontStyleEx.Regular);
+        var titleFont = new XFont("ReportFont", 16, XFontStyleEx.Bold);
+        var headerFont = new XFont("ReportFont", 10, XFontStyleEx.Bold);
+        var bodyFont = new XFont("ReportFont", 9, XFontStyleEx.Regular);
 
         double y = PageMargin;
         gfx.DrawString(title, titleFont, XBrushes.Black, new XPoint(PageMargin, y));

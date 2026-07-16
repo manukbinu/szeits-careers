@@ -9,6 +9,7 @@ import {
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter } from '@angular/router';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { firstValueFrom } from 'rxjs';
 import { routes } from './app.routes';
 import { AuthService } from './core/auth/auth.service';
@@ -25,6 +26,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideNativeDateAdapter(),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor, refreshInterceptor, errorInterceptor])),
+    provideCharts(withDefaultRegisterables()),
     provideAppInitializer(() => inject(ThemeService).init()),
     // Best-effort session restore from the httpOnly refresh cookie — resolves to false rather
     // than throwing when there's no valid session, so app bootstrap never blocks on this.

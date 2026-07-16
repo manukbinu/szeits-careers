@@ -111,6 +111,14 @@ export const routes: Routes = [
         path: 'tasks/:id',
         loadComponent: () => import('./features/tasks/task-detail/task-detail.component').then((m) => m.TaskDetailComponent),
       },
+      {
+        path: 'reports',
+        loadComponent: () => import('./features/reports/dashboard-report/dashboard-report.component').then((m) => m.DashboardReportComponent),
+      },
+      {
+        path: 'employees/:id/performance',
+        loadComponent: () => import('./features/reports/employee-performance/employee-performance.component').then((m) => m.EmployeePerformanceComponent),
+      },
     ],
   },
   {
@@ -175,6 +183,14 @@ export const routes: Routes = [
       {
         path: 'tasks/:id',
         loadComponent: () => import('./features/tasks/task-detail/task-detail.component').then((m) => m.TaskDetailComponent),
+      },
+      {
+        path: 'reports',
+        loadComponent: () => import('./features/reports/dashboard-report/dashboard-report.component').then((m) => m.DashboardReportComponent),
+      },
+      {
+        path: 'employees/:id/performance',
+        loadComponent: () => import('./features/reports/employee-performance/employee-performance.component').then((m) => m.EmployeePerformanceComponent),
       },
     ],
   },
@@ -245,6 +261,14 @@ export const routes: Routes = [
         path: 'tasks/:id',
         loadComponent: () => import('./features/tasks/task-detail/task-detail.component').then((m) => m.TaskDetailComponent),
       },
+      {
+        path: 'reports',
+        loadComponent: () => import('./features/reports/dashboard-report/dashboard-report.component').then((m) => m.DashboardReportComponent),
+      },
+      {
+        path: 'employees/:id/performance',
+        loadComponent: () => import('./features/reports/employee-performance/employee-performance.component').then((m) => m.EmployeePerformanceComponent),
+      },
     ],
   },
   {
@@ -268,6 +292,10 @@ export const routes: Routes = [
       {
         path: 'interviews',
         loadComponent: () => import('./features/interviews/my-interviews/my-interviews.component').then((m) => m.MyInterviewsComponent),
+      },
+      {
+        path: 'performance',
+        loadComponent: () => import('./features/reports/employee-performance/employee-performance.component').then((m) => m.EmployeePerformanceComponent),
       },
     ],
   },

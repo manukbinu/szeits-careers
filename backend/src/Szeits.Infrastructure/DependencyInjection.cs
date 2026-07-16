@@ -49,6 +49,10 @@ public static class DependencyInjection
         // choose engine later".
         services.AddScoped<IResumeParser, StubResumeParser>();
 
+        // PDFsharp's cross-platform core package does no OS font enumeration on its own and
+        // throws without an explicit resolver — see SystemFontResolver's doc comment.
+        PdfSharp.Fonts.GlobalFontSettings.FontResolver = new SystemFontResolver();
+
         services.AddScoped<IPdfExportService, PdfExportService>();
         services.AddScoped<IExcelExportService, ExcelExportService>();
         services.AddScoped<ICsvExportService, CsvExportService>();

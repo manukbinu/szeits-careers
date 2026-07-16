@@ -10,6 +10,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { EMPLOYMENT_STATUSES, EMPLOYMENT_TYPES, EmploymentStatus, EmploymentType, WORK_MODES, WorkMode, humanizeEnum } from '../../../core/models/enums';
 import { ProblemDetails } from '../../../core/models/problem-details.model';
+import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
 import { ConfirmDialogComponent } from '../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { StatusBadgeComponent } from '../../../shared/ui/status-badge/status-badge.component';
 import { Department } from '../../departments/department.model';
@@ -28,6 +29,7 @@ import { EmployeesService } from '../employees.service';
     MatProgressSpinnerModule,
     RouterLink,
     StatusBadgeComponent,
+    HasPermissionDirective,
   ],
   templateUrl: './employee-detail.component.html',
   styleUrl: './employee-detail.component.scss',

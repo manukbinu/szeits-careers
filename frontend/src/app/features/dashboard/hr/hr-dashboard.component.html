@@ -2,22 +2,8 @@
 <p class="subtitle">HR overview — recruitment pipeline and employee management.</p>
 
 <div class="stat-grid">
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Total applications</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Pending reviews</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Selected candidates</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">New employees</div>
-  </div>
+  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" />
+  <sz-stat-card [value]="report()?.pendingReviews" label="Pending reviews" />
+  <sz-stat-card [value]="report()?.selectedCandidates" label="Selected candidates" />
+  <sz-stat-card [value]="report()?.newEmployeesLast30Days" label="New employees" />
 </div>
-
-<p class="placeholder-note">Vacancy management and the application pipeline arrive in Phase 2.</p>

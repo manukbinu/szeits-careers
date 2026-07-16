@@ -10,4 +10,7 @@ export interface CurrentUser {
   permissions: string[];
   /** Null for non-candidates. Drives candidateOnboardingCompleteGuard. */
   resumeParseStatus: ResumeParseStatus | null;
+  /** Null for non-employees. Lets the Employee-role "My Performance" screen call
+   * GET /reports/employee-performance/{employeeId} for its own report. */
+  employeeId: number | null;
 }

@@ -29,6 +29,9 @@ public class Repository<T>(SzeitsDbContext context) : IRepository<T> where T : c
     public Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default) =>
         Set.AnyAsync(predicate, cancellationToken);
 
+    public Task<int> CountAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default) =>
+        Set.CountAsync(predicate, cancellationToken);
+
     public Task<List<T>> ListAsync(Expression<Func<T, bool>>? predicate = null, int? take = null, CancellationToken cancellationToken = default)
     {
         IQueryable<T> query = Set;

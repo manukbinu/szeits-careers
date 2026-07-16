@@ -250,7 +250,7 @@ public class AuthService(
     }
 
     private static CurrentUserDto BuildCurrentUserDto(User user) =>
-        new(user.Id, user.Email, user.FirstName, user.LastName, user.ProfilePictureUrl, GetRoles(user), GetPermissions(user), user.Candidate?.ResumeParseStatus);
+        new(user.Id, user.Email, user.FirstName, user.LastName, user.ProfilePictureUrl, GetRoles(user), GetPermissions(user), user.Candidate?.ResumeParseStatus, user.Employee?.Id);
 
     private static List<string> GetRoles(User user) =>
         user.UserRoles.Select(ur => ur.Role.Name).Distinct().ToList();

@@ -39,13 +39,23 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
     { label: 'Dashboard', icon: 'dashboard', route: '/super-admin' },
     { label: 'Staff accounts', icon: 'admin_panel_settings', route: '/super-admin/accounts' },
     ...recruitmentNavItems('/super-admin'),
+    { label: 'Reports', icon: 'bar_chart', route: '/super-admin/reports' },
   ],
-  [RoleNames.HR]: [{ label: 'Dashboard', icon: 'dashboard', route: '/hr' }, ...recruitmentNavItems('/hr')],
-  [RoleNames.Admin]: [{ label: 'Dashboard', icon: 'dashboard', route: '/admin' }, ...recruitmentNavItems('/admin')],
+  [RoleNames.HR]: [
+    { label: 'Dashboard', icon: 'dashboard', route: '/hr' },
+    ...recruitmentNavItems('/hr'),
+    { label: 'Reports', icon: 'bar_chart', route: '/hr/reports' },
+  ],
+  [RoleNames.Admin]: [
+    { label: 'Dashboard', icon: 'dashboard', route: '/admin' },
+    ...recruitmentNavItems('/admin'),
+    { label: 'Reports', icon: 'bar_chart', route: '/admin/reports' },
+  ],
   [RoleNames.Employee]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/employee' },
     { label: 'My tasks', icon: 'checklist', route: '/employee/tasks' },
     { label: 'My interviews', icon: 'event', route: '/employee/interviews' },
+    { label: 'My performance', icon: 'trending_up', route: '/employee/performance' },
   ],
   [RoleNames.Candidate]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/candidate' },

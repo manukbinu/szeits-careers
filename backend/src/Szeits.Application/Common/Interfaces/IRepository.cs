@@ -12,6 +12,8 @@ public interface IRepository<T> where T : class
     void Remove(T entity);
     Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default);
 
+    Task<int> CountAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default);
+
     /// <summary>Simple materialized list for small reference/lookup tables (Skills search,
     /// Departments list) that don't need eager-loading or paging — those get a specialized
     /// repository instead (see IUserRepository's doc-comment for why Application can't

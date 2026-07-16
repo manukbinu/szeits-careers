@@ -16,5 +16,6 @@ public class EmployeeRepository(SzeitsDbContext context) : Repository<Employee>(
         Set
             .Include(e => e.User)
             .Include(e => e.Department)
+            .Include(e => e.Country)
             .Include(e => e.Manager).ThenInclude(m => m!.User);
 }

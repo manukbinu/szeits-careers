@@ -1,0 +1,59 @@
+<h1 class="font-display welcome">Reports &amp; Analytics</h1>
+<p class="subtitle">Recruitment and task-completion trends across the organization.</p>
+
+<div class="stat-grid">
+  <sz-stat-card [value]="report()?.totalCandidates" label="Total candidates" />
+  <sz-stat-card [value]="report()?.totalEmployees" label="Total employees" />
+  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" />
+  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" />
+  <sz-stat-card [value]="report()?.pendingReviews" label="Pending reviews" />
+  <sz-stat-card [value]="report()?.selectedCandidates" label="Selected candidates" />
+  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" />
+  <sz-stat-card [value]="report()?.delayedTasks" label="Delayed tasks" />
+</div>
+
+<div class="chart-grid">
+  <div class="glass chart-card">
+    <h2>Applications per month</h2>
+    @if (applicationsPerMonthChart(); as data) {
+      <div class="chart-canvas">
+        <canvas baseChart [type]="'bar'" [data]="data" [options]="chartOptions()"></canvas>
+      </div>
+    }
+  </div>
+
+  <div class="glass chart-card">
+    <h2>Hiring funnel</h2>
+    @if (hiringFunnelChart(); as data) {
+      <div class="chart-canvas">
+        <canvas baseChart [type]="'bar'" [data]="data" [options]="chartOptions()"></canvas>
+      </div>
+    }
+  </div>
+
+  <div class="glass chart-card">
+    <h2>Task completion trend</h2>
+    @if (taskCompletionChart(); as data) {
+      <div class="chart-canvas">
+        <canvas baseChart [type]="'bar'" [data]="data" [options]="chartOptions()"></canvas>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="glass export-panel" *appHasPermission="'reports.export'">
+  <h2>Export report</h2>
+  <div class="export-controls">
+    <mat-form-field appearance="outline" class="export-type-field">
+      <mat-label>Report</mat-label>
+      <mat-select [formControl]="exportType">
+        <mat-option value="Dashboard">Dashboard summary</mat-option>
+        <mat-option value="HiringFunnel">Hiring funnel</mat-option>
+        <mat-option value="TaskCompletion">Task completion trend</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-stroked-button (click)="export('Pdf')"><mat-icon>picture_as_pdf</mat-icon> PDF</button>
+    <button mat-stroked-button (click)="export('Csv')"><mat-icon>table_chart</mat-icon> CSV</button>
+    <button mat-stroked-button (click)="export('Xlsx')"><mat-icon>grid_on</mat-icon> Excel</button>
+  </div>
+</div>

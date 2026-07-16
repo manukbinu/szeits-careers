@@ -11,6 +11,7 @@ using Szeits.Application.Features.Employees;
 using Szeits.Application.Features.Interviews;
 using Szeits.Application.Features.Notifications;
 using Szeits.Application.Features.Projects;
+using Szeits.Application.Features.Reports;
 using Szeits.Application.Features.Skills;
 using Szeits.Application.Features.Tasks;
 using Szeits.Application.Features.Vacancies;
@@ -37,6 +38,7 @@ public static class DependencyInjection
         services.AddScoped<ITaskService, TaskService>();
         services.AddScoped<IDeliverableService, DeliverableService>();
         services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<IReportService, ReportService>();
 
         return services;
     }

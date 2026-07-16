@@ -24,21 +24,6 @@
   gap: 1rem;
 }
 
-.stat-card {
-  padding: 1.25rem 1.5rem;
-  border-radius: 1.25rem;
-
-  .stat-value {
-    font-size: 1.75rem;
-    font-weight: 700;
-  }
-
-  .stat-label {
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-}
-
 .placeholder-note {
   margin-top: 2rem;
   color: var(--muted);

@@ -2,22 +2,10 @@
 <p class="subtitle">Super Admin overview — company-wide analytics and system administration.</p>
 
 <div class="stat-grid">
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Total candidates</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Total employees</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">—</div>
-    <div class="stat-label">Active vacancies</div>
-  </div>
-  <div class="glass stat-card">
-    <div class="stat-value text-gradient">{{ stats()?.activeTasks ?? '—' }}</div>
-    <div class="stat-label">Active tasks</div>
-  </div>
+  <sz-stat-card [value]="report()?.totalCandidates" label="Total candidates" />
+  <sz-stat-card [value]="report()?.totalEmployees" label="Total employees" />
+  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" />
+  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" />
 </div>
 
 <p class="placeholder-note">Manage HR and Admin accounts under "Staff accounts" in the sidebar.</p>
