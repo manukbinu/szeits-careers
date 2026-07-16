@@ -40,6 +40,8 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
     { label: 'Staff accounts', icon: 'admin_panel_settings', route: '/super-admin/accounts' },
     ...recruitmentNavItems('/super-admin'),
     { label: 'Reports', icon: 'bar_chart', route: '/super-admin/reports' },
+    { label: 'Roles & Permissions', icon: 'security', route: '/super-admin/roles-permissions' },
+    { label: 'Audit Log', icon: 'history', route: '/super-admin/audit-log' },
   ],
   [RoleNames.HR]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/hr' },

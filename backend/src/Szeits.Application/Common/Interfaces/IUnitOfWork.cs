@@ -6,7 +6,7 @@ public interface IUnitOfWork
 {
     IUserRepository Users { get; }
     IRepository<Role> Roles { get; }
-    IRepository<Permission> Permissions { get; }
+    IPermissionRepository Permissions { get; }
     IRepository<UserRole> UserRoles { get; }
     IRefreshTokenRepository RefreshTokens { get; }
     ICandidateRepository Candidates { get; }
@@ -23,6 +23,7 @@ public interface IUnitOfWork
     IRepository<Skill> Skills { get; }
     IRepository<Country> Countries { get; }
     IRepository<TimeZoneOption> TimeZones { get; }
+    IAuditLogRepository AuditLogs { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

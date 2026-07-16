@@ -1,5 +1,6 @@
 using Szeits.Application.Common.Exceptions;
 using Szeits.Application.Common.Interfaces;
+using Szeits.Application.Features.AuditLogs;
 using Szeits.Application.Features.Notifications;
 using Szeits.Application.Features.Tasks.DTOs;
 using Szeits.Domain.Constants;
@@ -9,7 +10,11 @@ using Szeits.Domain.Enums;
 namespace Szeits.Application.Features.Tasks;
 
 public class TaskService(
-    IUnitOfWork unitOfWork, ICurrentUserService currentUserService, INotificationService notificationService, TimeProvider timeProvider) : ITaskService
+    IUnitOfWork unitOfWork,
+    ICurrentUserService currentUserService,
+    INotificationService notificationService,
+    IAuditLogService auditLogService,
+    TimeProvider timeProvider) : ITaskService
 {
     public async Task<IReadOnlyList<TaskListItemDto>> GetBoardAsync(long? projectId, TaskItemStatus? status, long? assignedToEmployeeId, CancellationToken cancellationToken = default)
     {
@@ -97,6 +102,7 @@ public class TaskService(
         if (!TaskStatusTransitions.Legal.TryGetValue(task.Status, out var legalNext) || !legalNext.Contains(request.NewStatus))
             throw new ConflictException($"Cannot move a task from '{task.Status}' to '{request.NewStatus}'.");
 
+        var oldStatus = task.Status;
         task.Status = request.NewStatus;
         if (request.NewStatus == TaskItemStatus.Completed)
         {
@@ -109,6 +115,7 @@ public class TaskService(
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await auditLogService.LogAsync(AuditAction.Updated, nameof(TaskItem), id, oldStatus.ToString(), request.NewStatus.ToString(), cancellationToken);
 
         if (request.NewStatus == TaskItemStatus.Completed)
         {

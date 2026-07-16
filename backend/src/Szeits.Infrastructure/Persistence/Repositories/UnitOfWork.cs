@@ -7,7 +7,7 @@ public class UnitOfWork(SzeitsDbContext context) : IUnitOfWork
 {
     public IUserRepository Users { get; } = new UserRepository(context);
     public IRepository<Role> Roles { get; } = new Repository<Role>(context);
-    public IRepository<Permission> Permissions { get; } = new Repository<Permission>(context);
+    public IPermissionRepository Permissions { get; } = new PermissionRepository(context);
     public IRepository<UserRole> UserRoles { get; } = new Repository<UserRole>(context);
     public IRefreshTokenRepository RefreshTokens { get; } = new RefreshTokenRepository(context);
     public ICandidateRepository Candidates { get; } = new CandidateRepository(context);
@@ -24,6 +24,7 @@ public class UnitOfWork(SzeitsDbContext context) : IUnitOfWork
     public IRepository<Skill> Skills { get; } = new Repository<Skill>(context);
     public IRepository<Country> Countries { get; } = new Repository<Country>(context);
     public IRepository<TimeZoneOption> TimeZones { get; } = new Repository<TimeZoneOption>(context);
+    public IAuditLogRepository AuditLogs { get; } = new AuditLogRepository(context);
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) =>
         context.SaveChangesAsync(cancellationToken);

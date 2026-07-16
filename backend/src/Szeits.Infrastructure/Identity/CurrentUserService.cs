@@ -45,4 +45,8 @@ public class CurrentUserService(IHttpContextAccessor httpContextAccessor) : ICur
 
     public bool HasPermission(string permissionCode) =>
         Principal?.HasClaim(JwtClaimTypes.Permission, permissionCode) ?? false;
+
+    public string? IpAddress => httpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString();
+
+    public string? UserAgent => httpContextAccessor.HttpContext?.Request.Headers.UserAgent.ToString() is { Length: > 0 } value ? value : null;
 }

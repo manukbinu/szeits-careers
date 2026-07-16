@@ -2,13 +2,19 @@ using FluentValidation;
 using FluentValidation.Results;
 using Szeits.Application.Common.Exceptions;
 using Szeits.Application.Common.Interfaces;
+using Szeits.Application.Features.AuditLogs;
 using Szeits.Application.Features.Deliverables.DTOs;
 using Szeits.Domain.Entities;
 using Szeits.Domain.Enums;
 
 namespace Szeits.Application.Features.Deliverables;
 
-public class DeliverableService(IUnitOfWork unitOfWork, ICurrentUserService currentUserService, IFileStorageService fileStorageService, TimeProvider timeProvider) : IDeliverableService
+public class DeliverableService(
+    IUnitOfWork unitOfWork,
+    ICurrentUserService currentUserService,
+    IFileStorageService fileStorageService,
+    IAuditLogService auditLogService,
+    TimeProvider timeProvider) : IDeliverableService
 {
     private const long MaxDeliverableSizeBytes = 20 * 1024 * 1024;
     private const string DeliverableContainer = "deliverables";
@@ -60,12 +66,14 @@ public class DeliverableService(IUnitOfWork unitOfWork, ICurrentUserService curr
         var deliverable = await unitOfWork.Deliverables.GetByIdAsync(deliverableId, cancellationToken)
             ?? throw new NotFoundException(nameof(Deliverable), deliverableId);
 
+        var oldStatus = deliverable.Status;
         deliverable.Status = request.NewStatus;
         deliverable.ReviewedByUserId = currentUserService.UserId!.Value;
         deliverable.ReviewedAt = timeProvider.GetUtcNow().UtcDateTime;
         deliverable.ReviewNotes = request.ReviewNotes;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await auditLogService.LogAsync(AuditAction.Updated, nameof(Deliverable), deliverableId, oldStatus.ToString(), request.NewStatus.ToString(), cancellationToken);
         return await GetOrThrowDtoAsync(deliverableId, cancellationToken);
     }
 

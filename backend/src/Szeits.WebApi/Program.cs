@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Serilog;
@@ -120,6 +121,18 @@ if (app.Environment.IsDevelopment())
 
 app.UseExceptionHandler();
 app.UseSerilogRequestLogging();
+
+// Behind nginx in production (see deploy/nginx/), Kestrel only ever sees the proxy's own
+// loopback connection — without this, ICurrentUserService.IpAddress (used by audit logging) and
+// UseHttpsRedirection's scheme detection would both see nginx's address/scheme, not the real
+// client's. KnownProxies/KnownNetworks are left at their defaults (loopback-only), which is
+// correct for this deployment (nginx runs on the same host as Kestrel, not a separate load
+// balancer with its own IP range to allow-list).
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+});
+
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

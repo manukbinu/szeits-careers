@@ -1,5 +1,6 @@
 using Szeits.Application.Common.Exceptions;
 using Szeits.Application.Common.Interfaces;
+using Szeits.Application.Features.AuditLogs;
 using Szeits.Application.Features.Employees.DTOs;
 using Szeits.Domain.Constants;
 using Szeits.Domain.Entities;
@@ -16,6 +17,7 @@ public class EmployeeService(
     IPasswordHasher passwordHasher,
     IJwtTokenService jwtTokenService,
     IEmailService emailService,
+    IAuditLogService auditLogService,
     TimeProvider timeProvider) : IEmployeeService
 {
     private static readonly TimeSpan SetPasswordTokenLifetime = TimeSpan.FromHours(1);
@@ -159,9 +161,11 @@ public class EmployeeService(
         var employee = await unitOfWork.Employees.GetByIdAsync(id, cancellationToken)
             ?? throw new NotFoundException(nameof(Employee), id);
 
+        var oldStatus = employee.EmploymentStatus;
         employee.EmploymentStatus = EmploymentStatus.Terminated;
         employee.TerminationDate = request.TerminationDate;
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await auditLogService.LogAsync(AuditAction.Updated, nameof(Employee), id, oldStatus.ToString(), EmploymentStatus.Terminated.ToString(), cancellationToken);
 
         return await GetByIdAsync(id, cancellationToken);
     }

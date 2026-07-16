@@ -1,0 +1,41 @@
+# systemd unit for the Szeits WebApi (Kestrel), running behind nginx (see deploy/nginx/).
+# Install: copy to /etc/systemd/system/szeits-api.service, then:
+#   systemctl daemon-reload && systemctl enable --now szeits-api
+#
+# Required OS package before first PDF export: `apt install fonts-liberation` — PDFsharp's
+# cross-platform core does zero font enumeration of its own (see
+# Szeits.Infrastructure/Reporting/SystemFontResolver.cs) and falls back to DejaVu Sans
+# (`fonts-dejavu`) only if Liberation isn't present. Without either, /api/v1/reports/export
+# with format=Pdf 500s on this host exactly like it did in dev before that resolver existed.
+
+[Unit]
+Description=Szeits Careers API (Kestrel)
+After=network.target mysql.service
+
+[Service]
+Type=notify
+# Framework-dependent publish (confirmed no SelfContained/RuntimeIdentifier in
+# Szeits.WebApi.csproj) — the target host needs the ASP.NET Core 9 runtime installed.
+WorkingDirectory=/var/www/szeits-careers/api
+ExecStart=/usr/bin/dotnet /var/www/szeits-careers/api/Szeits.WebApi.dll --urls http://127.0.0.1:5080
+
+# Secrets (ConnectionStrings__DefaultConnection, Jwt__Secret, Smtp__*, FileStorage__RootPath)
+# live here, never in a committed appsettings*.json — see deploy/env/appsettings.Production.example.json
+# for the section shapes this file's KEY=VALUE lines (double-underscore-nested) correspond to.
+EnvironmentFile=/etc/szeits-careers/api.env
+Environment=ASPNETCORE_ENVIRONMENT=Production
+
+Restart=on-failure
+RestartSec=5
+
+# Dedicated non-root service account — do not run the API as root.
+User=szeits
+Group=szeits
+
+# FileStorage:RootPath must point somewhere this user can read/write and that is NOT under
+# nginx's `root` directive above (see LocalDiskFileStorageService.cs's doc comment: resumes/
+# deliverables must never be reachable as static files, only via the authenticated download
+# endpoints).
+
+[Install]
+WantedBy=multi-user.target

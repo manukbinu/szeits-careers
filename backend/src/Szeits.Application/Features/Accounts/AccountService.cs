@@ -1,8 +1,10 @@
 using Szeits.Application.Common.Exceptions;
 using Szeits.Application.Common.Interfaces;
 using Szeits.Application.Features.Accounts.DTOs;
+using Szeits.Application.Features.AuditLogs;
 using Szeits.Domain.Constants;
 using Szeits.Domain.Entities;
+using Szeits.Domain.Enums;
 
 namespace Szeits.Application.Features.Accounts;
 
@@ -15,6 +17,7 @@ public class AccountService(
     IPasswordHasher passwordHasher,
     IJwtTokenService jwtTokenService,
     IEmailService emailService,
+    IAuditLogService auditLogService,
     TimeProvider timeProvider) : IAccountService
 {
     private static readonly TimeSpan SetPasswordTokenLifetime = TimeSpan.FromHours(1);
@@ -53,6 +56,7 @@ public class AccountService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         await emailService.SendWelcomeStaffEmailAsync(user.Email, user.FirstName, role.Name, setPasswordToken, cancellationToken);
+        await auditLogService.LogAsync(AuditAction.Created, nameof(User), user.Id, null, $"Email={user.Email}; Role={role.Name}", cancellationToken);
 
         return ToDto(user, role.Name);
     }

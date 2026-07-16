@@ -1,0 +1,42 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">Roles &amp; Permissions</h1>
+    <p class="subtitle">Read-only view of which permissions each role holds. Edit the seed matrix to change this.</p>
+  </header>
+
+  <section class="glass panel">
+    @if (isLoading()) {
+      <div class="spinner-row"><mat-spinner diameter="28" /></div>
+    } @else if (rows().length === 0) {
+      <sz-empty-state icon="admin_panel_settings" message="No permissions found." />
+    } @else {
+      <div class="table-scroll">
+        <table mat-table [dataSource]="rows()" class="data-table">
+          <ng-container matColumnDef="permission">
+            <th mat-header-cell *matHeaderCellDef>Permission</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="permission-code">{{ row.code }}</div>
+              @if (row.description) {
+                <div class="permission-description">{{ row.description }}</div>
+              }
+            </td>
+          </ng-container>
+
+          @for (role of matrix()?.roles ?? []; track role.id) {
+            <ng-container [matColumnDef]="'role-' + role.id">
+              <th mat-header-cell *matHeaderCellDef>{{ role.name }}</th>
+              <td mat-cell *matCellDef="let row">
+                @if (row.grantedByRoleId[role.id]) {
+                  <mat-icon class="granted">check</mat-icon>
+                }
+              </td>
+            </ng-container>
+          }
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns()"></tr>
+        </table>
+      </div>
+    }
+  </section>
+</div>

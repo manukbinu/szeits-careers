@@ -55,6 +55,15 @@ export const routes: Routes = [
           import('./features/accounts/create-staff-account/create-staff-account.component').then((m) => m.CreateStaffAccountComponent),
       },
       {
+        path: 'roles-permissions',
+        loadComponent: () =>
+          import('./features/roles-permissions/roles-permissions-list/roles-permissions-list.component').then((m) => m.RolesPermissionsListComponent),
+      },
+      {
+        path: 'audit-log',
+        loadComponent: () => import('./features/audit-logs/audit-log-list/audit-log-list.component').then((m) => m.AuditLogListComponent),
+      },
+      {
         path: 'departments',
         loadComponent: () => import('./features/departments/department-list/department-list.component').then((m) => m.DepartmentListComponent),
       },
