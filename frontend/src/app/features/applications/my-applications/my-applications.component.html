@@ -1,0 +1,34 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">My applications</h1>
+    <div class="page-header-actions">
+      <a mat-stroked-button routerLink="/careers">
+        <mat-icon>work</mat-icon>
+        Browse vacancies
+      </a>
+    </div>
+  </header>
+
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (applications().length === 0) {
+    <sz-empty-state icon="assignment" message="You haven't applied to any vacancies yet." />
+  } @else {
+    <div class="application-list">
+      @for (application of applications(); track application.id) {
+        <div class="glass-strong application-card">
+          <div>
+            <h3 class="font-display">{{ application.vacancyTitle }}</h3>
+            <p class="subtitle">Applied {{ application.appliedAt | date: 'mediumDate' }}</p>
+          </div>
+          <div class="application-card-actions">
+            <sz-status-badge [status]="application.status" />
+            @if (canWithdraw(application.status)) {
+              <button mat-button color="warn" (click)="withdraw(application)">Withdraw</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

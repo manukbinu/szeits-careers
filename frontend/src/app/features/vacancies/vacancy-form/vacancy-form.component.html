@@ -1,0 +1,117 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">{{ isEditMode ? 'Edit vacancy' : 'New vacancy' }}</h1>
+  </header>
+
+  <section class="glass-strong panel">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="vacancy-form">
+      <mat-form-field appearance="outline" class="span-2">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <mat-select formControlName="departmentId">
+          @for (department of departments(); track department.id) {
+            <mat-option [value]="department.id">{{ department.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" placeholder="e.g. Dubai, UAE" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Employment type</mat-label>
+        <mat-select formControlName="employmentType">
+          @for (type of employmentTypes; track type) {
+            <mat-option [value]="type">{{ humanizeEnum(type) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Work mode</mat-label>
+        <mat-select formControlName="workMode">
+          @for (mode of workModes; track mode) {
+            <mat-option [value]="mode">{{ humanizeEnum(mode) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Min experience (years)</mat-label>
+        <input matInput type="number" formControlName="minExperienceYears" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Max experience (years)</mat-label>
+        <input matInput type="number" formControlName="maxExperienceYears" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Min salary</mat-label>
+        <input matInput type="number" formControlName="minSalary" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Max salary</mat-label>
+        <input matInput type="number" formControlName="maxSalary" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Currency</mat-label>
+        <input matInput formControlName="salaryCurrency" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Openings</mat-label>
+        <input matInput type="number" formControlName="openingsCount" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Closing date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="closingDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span-2">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="4"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span-2">
+        <mat-label>Responsibilities</mat-label>
+        <textarea matInput formControlName="responsibilities" rows="3"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span-2">
+        <mat-label>Requirements</mat-label>
+        <textarea matInput formControlName="requirements" rows="3"></textarea>
+      </mat-form-field>
+
+      <div class="span-2">
+        <sz-skill-picker label="Required skills" [selected]="requiredSkills()" (selectedChange)="requiredSkills.set($event)" />
+      </div>
+
+      <button mat-flat-button type="submit" class="btn-primary shine create-btn span-2" [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          <mat-spinner diameter="20" />
+        } @else {
+          <ng-container>
+            <mat-icon>save</mat-icon>
+            {{ isEditMode ? 'Save changes' : 'Create vacancy' }}
+          </ng-container>
+        }
+      </button>
+    </form>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+  </section>
+</div>

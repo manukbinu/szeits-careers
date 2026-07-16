@@ -1,0 +1,63 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">Open positions</h1>
+    <p class="subtitle">Join the Szeits team — browse current openings below.</p>
+  </header>
+
+  <section class="glass panel">
+    <form [formGroup]="filterForm" class="filter-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <mat-select formControlName="departmentId">
+          <mat-option [value]="null">All departments</mat-option>
+          @for (department of departments(); track department.id) {
+            <mat-option [value]="department.id">{{ department.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Employment type</mat-label>
+        <mat-select formControlName="employmentType">
+          <mat-option [value]="null">Any type</mat-option>
+          @for (type of employmentTypes; track type) {
+            <mat-option [value]="type">{{ humanizeEnum(type) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Work mode</mat-label>
+        <mat-select formControlName="workMode">
+          <mat-option [value]="null">Any mode</mat-option>
+          @for (mode of workModes; track mode) {
+            <mat-option [value]="mode">{{ humanizeEnum(mode) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Location</mat-label>
+        <input matInput formControlName="location" placeholder="e.g. Dubai" />
+      </mat-form-field>
+    </form>
+  </section>
+
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (vacancies().length === 0) {
+    <sz-empty-state icon="work_off" message="No open positions match your filters right now." />
+  } @else {
+    <div class="vacancy-grid">
+      @for (vacancy of vacancies(); track vacancy.slug) {
+        <a class="glass-strong vacancy-card" [routerLink]="['/careers', vacancy.slug]">
+          <h3 class="font-display">{{ vacancy.title }}</h3>
+          <p class="vacancy-meta">{{ vacancy.departmentName }} &middot; {{ humanizeEnum(vacancy.employmentType) }} &middot; {{ humanizeEnum(vacancy.workMode) }}</p>
+          @if (vacancy.location) {
+            <p class="vacancy-location">{{ vacancy.location }}</p>
+          }
+        </a>
+      }
+    </div>
+  }
+</div>

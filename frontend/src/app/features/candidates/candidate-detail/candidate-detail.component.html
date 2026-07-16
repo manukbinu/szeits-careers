@@ -1,0 +1,17 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">Candidate profile</h1>
+    <div class="page-header-actions">
+      <a mat-stroked-button [href]="resumeDownloadUrl" target="_blank">
+        <mat-icon>download</mat-icon>
+        Download resume
+      </a>
+    </div>
+  </header>
+
+  @if (savedMessage()) {
+    <p class="success-banner">{{ savedMessage() }}</p>
+  }
+
+  <sz-profile-form mode="staff" [candidateId]="candidateId" (saved)="onSaved()" />
+</div>

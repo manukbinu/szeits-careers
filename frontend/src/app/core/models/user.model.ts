@@ -1,3 +1,5 @@
+export type ResumeParseStatus = 'NotUploaded' | 'Pending' | 'Parsed' | 'Failed' | 'ManuallyReviewed';
+
 export interface CurrentUser {
   id: number;
   email: string;
@@ -6,4 +8,6 @@ export interface CurrentUser {
   profilePictureUrl: string | null;
   roles: string[];
   permissions: string[];
+  /** Null for non-candidates. Drives candidateOnboardingCompleteGuard. */
+  resumeParseStatus: ResumeParseStatus | null;
 }

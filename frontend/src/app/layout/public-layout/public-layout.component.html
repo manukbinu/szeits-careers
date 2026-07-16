@@ -1,0 +1,21 @@
+<div class="public-shell">
+  <header class="public-header glass">
+    <a routerLink="/careers" class="brand">
+      <img src="logo.jpeg" alt="Szeits" class="logo" />
+      <span class="font-display brand-name">Szeits Careers</span>
+    </a>
+
+    <nav class="public-nav">
+      <a mat-button routerLink="/careers">Vacancies</a>
+      <a mat-flat-button class="btn-primary" routerLink="/auth/login">Log in</a>
+    </nav>
+  </header>
+
+  <main class="public-content">
+    <router-outlet />
+  </main>
+
+  <footer class="public-footer">
+    <p>&copy; {{ currentYear }} Szeits. All rights reserved.</p>
+  </footer>
+</div>

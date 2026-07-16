@@ -1,0 +1,12 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">My profile</h1>
+    <p class="subtitle">Keep your profile up to date so recruiters can find and evaluate you accurately.</p>
+  </header>
+
+  @if (savedMessage()) {
+    <p class="success-banner">{{ savedMessage() }}</p>
+  }
+
+  <sz-profile-form mode="self" (saved)="onSaved()" />
+</div>

@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { CurrentUser } from '../models/user.model';
+import { CurrentUser, ResumeParseStatus } from '../models/user.model';
 
 /** Holds the authenticated session in memory only (never localStorage) to limit XSS blast
  * radius — see plan Auth Flow Design. Hydrated from GET /auth/me on app bootstrap once
@@ -33,5 +33,12 @@ export class SessionStore {
 
   hasPermission(permissionCode: string): boolean {
     return this._currentUser()?.permissions.includes(permissionCode) ?? false;
+  }
+
+  /** Optimistic local update after the onboarding review step saves — avoids an extra /auth/me
+   * round-trip just to unblock candidateOnboardingCompleteGuard. */
+  updateResumeParseStatus(status: ResumeParseStatus): void {
+    const user = this._currentUser();
+    if (user) this._currentUser.set({ ...user, resumeParseStatus: status });
   }
 }

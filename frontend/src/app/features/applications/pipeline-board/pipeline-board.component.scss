@@ -1,0 +1,66 @@
+.pipeline-page {
+  max-width: 100%;
+}
+
+.vacancy-filter {
+  min-width: 240px;
+}
+
+.board {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.board-column {
+  flex: 0 0 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  h3 {
+    margin: 0;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+
+    .count {
+      background: var(--surface-2);
+      border-radius: 9999px;
+      padding: 1px 8px;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.board-column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 80px;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+}
+
+.board-card {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: var(--foreground);
+  cursor: grab;
+
+  .candidate-name {
+    margin: 0 0 2px;
+    font-weight: 600;
+  }
+
+  .vacancy-title {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+}

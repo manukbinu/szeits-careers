@@ -27,6 +27,8 @@ public class DbInitializer(
         await SeedCountriesAsync(cancellationToken);
         await SeedTimeZonesAsync(cancellationToken);
         await SeedBootstrapSuperAdminAsync(cancellationToken);
+        await SeedDepartmentsAsync(cancellationToken);
+        await SeedSkillsAsync(cancellationToken);
     }
 
     private async Task SeedRolesAsync(CancellationToken cancellationToken)
@@ -190,5 +192,46 @@ public class DbInitializer(
         await context.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation("Seeded bootstrap SuperAdmin account for {Email}", email);
+    }
+
+    private async Task SeedDepartmentsAsync(CancellationToken cancellationToken)
+    {
+        if (await context.Departments.IgnoreQueryFilters().AnyAsync(cancellationToken)) return;
+
+        string[] names = ["Engineering", "Sales", "Marketing", "Human Resources", "Finance", "Operations"];
+
+        var departments = names.Select(name => new Department
+        {
+            Name = name,
+            IsActive = true,
+            CreatedAt = DateTime.UtcNow,
+        });
+
+        context.Departments.AddRange(departments);
+        await context.SaveChangesAsync(cancellationToken);
+        logger.LogInformation("Seeded {Count} starter departments", names.Length);
+    }
+
+    private async Task SeedSkillsAsync(CancellationToken cancellationToken)
+    {
+        if (await context.Skills.IgnoreQueryFilters().AnyAsync(cancellationToken)) return;
+
+        var technical = new[]
+        {
+            "C#", ".NET", "JavaScript", "TypeScript", "Angular", "React", "SQL", "MySQL",
+            "Python", "Java", "AWS", "Azure", "Docker", "Kubernetes", "Git", "REST APIs",
+        };
+        var soft = new[]
+        {
+            "Communication", "Leadership", "Teamwork", "Problem Solving", "Time Management",
+            "Adaptability", "Critical Thinking", "Project Management",
+        };
+
+        var skills = technical.Select(name => new Skill { Name = name, Category = "Technical", CreatedAt = DateTime.UtcNow })
+            .Concat(soft.Select(name => new Skill { Name = name, Category = "Soft Skill", CreatedAt = DateTime.UtcNow }));
+
+        context.Skills.AddRange(skills);
+        await context.SaveChangesAsync(cancellationToken);
+        logger.LogInformation("Seeded {Count} starter skills", technical.Length + soft.Length);
     }
 }

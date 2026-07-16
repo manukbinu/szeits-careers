@@ -2,6 +2,11 @@ using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Szeits.Application.Features.Accounts;
 using Szeits.Application.Features.Auth;
+using Szeits.Application.Features.Applications;
+using Szeits.Application.Features.Candidates;
+using Szeits.Application.Features.Departments;
+using Szeits.Application.Features.Skills;
+using Szeits.Application.Features.Vacancies;
 
 namespace Szeits.Application;
 
@@ -13,6 +18,11 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IAccountService, AccountService>();
+        services.AddScoped<IDepartmentService, DepartmentService>();
+        services.AddScoped<ISkillService, SkillService>();
+        services.AddScoped<IVacancyService, VacancyService>();
+        services.AddScoped<ICandidateService, CandidateService>();
+        services.AddScoped<IJobApplicationService, JobApplicationService>();
 
         return services;
     }

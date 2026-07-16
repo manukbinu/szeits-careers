@@ -1,33 +1,5 @@
-.page {
-  max-width: 56rem;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.page-header {
-  h1 {
-    margin: 0 0 4px;
-    font-size: 1.75rem;
-  }
-
-  .subtitle {
-    margin: 0;
-    color: var(--muted);
-  }
-}
-
-.panel {
-  padding: 1.75rem;
-  border-radius: 1.25rem;
-
-  h2 {
-    margin: 0 0 1rem;
-    font-size: 1.1rem;
-  }
-}
+// .page/.page-header/.panel/.error-banner/.success-banner/.spinner-row/.empty-state/.data-table/
+// .status-badge now live in styles/_patterns.scss (shared across all list+form screens).
 
 .create-form {
   display: grid;
@@ -47,65 +19,6 @@
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.error-banner,
-.success-banner {
-  margin-top: 8px;
-  padding: 10px 14px;
-  border-radius: 0.75rem;
-  font-size: 0.85rem;
-}
-
-.error-banner {
-  background: rgba(220, 38, 38, 0.08);
-  color: #b91c1c;
-}
-
-.success-banner {
-  background: rgba(13, 148, 136, 0.1);
-  color: var(--foreground);
-}
-
-.accounts-table {
-  width: 100%;
-  background: transparent;
-
-  th,
-  td {
-    background: transparent;
-    color: var(--foreground);
-  }
-}
-
-.status-badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-
-  &.active {
-    background: rgba(13, 148, 136, 0.12);
-    color: #0d9488;
-  }
-
-  &.inactive {
-    background: rgba(148, 163, 184, 0.15);
-    color: var(--muted);
-  }
-}
-
-.spinner-row {
-  display: flex;
-  justify-content: center;
-  padding: 1.5rem 0;
-}
-
-.empty-state {
-  color: var(--muted);
-  text-align: center;
-  padding: 1.5rem 0;
 }
 
 @media (max-width: 640px) {

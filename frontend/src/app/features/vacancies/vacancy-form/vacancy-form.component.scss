@@ -1,0 +1,28 @@
+.vacancy-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1rem;
+  align-items: start;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .span-2 {
+    grid-column: 1 / -1;
+  }
+}
+
+.create-btn {
+  width: fit-content;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .vacancy-form {
+    grid-template-columns: 1fr;
+  }
+}

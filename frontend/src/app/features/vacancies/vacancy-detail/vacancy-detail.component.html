@@ -1,0 +1,68 @@
+<div class="page">
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (vacancy(); as vacancy) {
+    <header class="page-header">
+      <div>
+        <h1 class="font-display">{{ vacancy.title }}</h1>
+        <p class="subtitle">
+          {{ vacancy.departmentName }} &middot; {{ humanizeEnum(vacancy.employmentType) }} &middot; {{ humanizeEnum(vacancy.workMode) }}
+          &middot; <sz-status-badge [status]="vacancy.status" />
+        </p>
+      </div>
+      <div class="page-header-actions">
+        <a mat-stroked-button [routerLink]="['edit']">
+          <mat-icon>edit</mat-icon>
+          Edit
+        </a>
+        @if (vacancy.status === 'Draft' || vacancy.status === 'Closed') {
+          <button mat-flat-button class="btn-primary" [disabled]="isTransitioning()" (click)="publish()">Publish</button>
+        }
+        @if (vacancy.status === 'Published') {
+          <button mat-stroked-button [disabled]="isTransitioning()" (click)="close()">Close</button>
+        }
+        @if (vacancy.status !== 'Archived') {
+          <button mat-stroked-button color="warn" [disabled]="isTransitioning()" (click)="archive()">Archive</button>
+        }
+      </div>
+    </header>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <section class="glass panel">
+      <h2>Summary</h2>
+      <p><strong>Openings:</strong> {{ vacancy.openingsCount }}</p>
+      <p><strong>Applications:</strong> {{ vacancy.applicationsCount }}</p>
+      @if (vacancy.location) { <p><strong>Location:</strong> {{ vacancy.location }}</p> }
+      @if (vacancy.minSalary || vacancy.maxSalary) {
+        <p><strong>Salary:</strong> {{ vacancy.minSalary ?? '—' }} - {{ vacancy.maxSalary ?? '—' }} {{ vacancy.salaryCurrency }}</p>
+      }
+      @if (vacancy.closingDate) { <p><strong>Closing date:</strong> {{ vacancy.closingDate }}</p> }
+    </section>
+
+    <section class="glass panel">
+      <h2>Description</h2>
+      <p class="rich-text">{{ vacancy.description }}</p>
+      @if (vacancy.responsibilities) {
+        <h2>Responsibilities</h2>
+        <p class="rich-text">{{ vacancy.responsibilities }}</p>
+      }
+      @if (vacancy.requirements) {
+        <h2>Requirements</h2>
+        <p class="rich-text">{{ vacancy.requirements }}</p>
+      }
+      @if (vacancy.requiredSkills.length > 0) {
+        <h2>Skills</h2>
+        <div class="skill-chips">
+          @for (skill of vacancy.requiredSkills; track skill.skillId) {
+            <span class="status-badge" [class.positive]="skill.isRequired" [class.neutral]="!skill.isRequired">
+              {{ skill.skillName }}{{ skill.isRequired ? '' : ' (preferred)' }}
+            </span>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

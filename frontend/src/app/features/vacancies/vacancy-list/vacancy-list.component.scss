@@ -1,0 +1,16 @@
+.filter-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1rem;
+  margin-bottom: 1rem;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-form {
+    grid-template-columns: 1fr;
+  }
+}

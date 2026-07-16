@@ -1,0 +1,14 @@
+.onboarding-page {
+  max-width: 60rem;
+}
+
+.skip-link {
+  text-align: center;
+  margin-top: 1rem;
+
+  a {
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+}

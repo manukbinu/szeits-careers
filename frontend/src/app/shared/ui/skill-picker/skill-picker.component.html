@@ -1,0 +1,30 @@
+<div class="skill-picker">
+  <mat-form-field appearance="outline" class="skill-input">
+    <mat-label>{{ label() }}</mat-label>
+    <input
+      matInput
+      [formControl]="searchControl"
+      [matAutocomplete]="auto"
+      (keydown.enter)="$event.preventDefault()"
+    />
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelected($event)">
+      @for (option of availableOptions; track option.id) {
+        <mat-option [value]="option">{{ option.name }}</mat-option>
+      }
+      @if (searchControl.value.trim() && availableOptions.length === 0) {
+        <mat-option [disabled]="true">
+          <span (click)="createFromInput()" style="cursor: pointer">Add "{{ searchControl.value.trim() }}"</span>
+        </mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-chip-set>
+    @for (skill of selected(); track skill.skillId) {
+      <mat-chip (removed)="remove(skill.skillId)">
+        {{ skill.skillName }}
+        <button matChipRemove><mat-icon>cancel</mat-icon></button>
+      </mat-chip>
+    }
+  </mat-chip-set>
+</div>

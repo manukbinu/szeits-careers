@@ -17,15 +17,29 @@ interface NavItem {
   route: string;
 }
 
+function recruitmentNavItems(base: string): NavItem[] {
+  return [
+    { label: 'Departments', icon: 'apartment', route: `${base}/departments` },
+    { label: 'Vacancies', icon: 'work', route: `${base}/vacancies` },
+    { label: 'Candidates', icon: 'people', route: `${base}/candidates` },
+    { label: 'Applications', icon: 'assignment', route: `${base}/applications` },
+  ];
+}
+
 const NAV_BY_ROLE: Record<string, NavItem[]> = {
   [RoleNames.SuperAdmin]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/super-admin' },
     { label: 'Staff accounts', icon: 'admin_panel_settings', route: '/super-admin/accounts' },
+    ...recruitmentNavItems('/super-admin'),
   ],
-  [RoleNames.HR]: [{ label: 'Dashboard', icon: 'dashboard', route: '/hr' }],
-  [RoleNames.Admin]: [{ label: 'Dashboard', icon: 'dashboard', route: '/admin' }],
+  [RoleNames.HR]: [{ label: 'Dashboard', icon: 'dashboard', route: '/hr' }, ...recruitmentNavItems('/hr')],
+  [RoleNames.Admin]: [{ label: 'Dashboard', icon: 'dashboard', route: '/admin' }, ...recruitmentNavItems('/admin')],
   [RoleNames.Employee]: [{ label: 'Dashboard', icon: 'dashboard', route: '/employee' }],
-  [RoleNames.Candidate]: [{ label: 'Dashboard', icon: 'dashboard', route: '/candidate' }],
+  [RoleNames.Candidate]: [
+    { label: 'Dashboard', icon: 'dashboard', route: '/candidate' },
+    { label: 'My applications', icon: 'assignment', route: '/candidate/applications' },
+    { label: 'My profile', icon: 'person', route: '/candidate/profile' },
+  ],
 };
 
 @Component({

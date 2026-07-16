@@ -1,0 +1,58 @@
+<div class="page">
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (application(); as application) {
+    <header class="page-header">
+      <div>
+        <h1 class="font-display">{{ application.candidateName }}</h1>
+        <p class="subtitle">Applied for {{ application.vacancyTitle }} &middot; <sz-status-badge [status]="application.status" /></p>
+      </div>
+      <div class="page-header-actions">
+        <a mat-button [routerLink]="['/', 'candidates']">All candidates</a>
+      </div>
+    </header>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    @if (nextStatuses.length > 0) {
+      <section class="glass-strong panel">
+        <h2>Move application</h2>
+        <div class="transition-actions">
+          @for (status of nextStatuses; track status) {
+            <button mat-stroked-button [disabled]="isTransitioning()" (click)="moveTo(status)">{{ humanizeEnum(status) }}</button>
+          }
+        </div>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Rejection reason (required when rejecting)</mat-label>
+          <input matInput [formControl]="rejectionReasonControl" />
+        </mat-form-field>
+      </section>
+    }
+
+    @if (application.coverLetter) {
+      <section class="glass panel">
+        <h2>Cover letter</h2>
+        <p class="rich-text">{{ application.coverLetter }}</p>
+      </section>
+    }
+
+    <section class="glass panel">
+      <h2>Status history</h2>
+      <div class="timeline">
+        @for (entry of application.statusHistory; track entry.changedAt) {
+          <div class="timeline-entry">
+            <p class="timeline-status">
+              @if (entry.fromStatus) { {{ humanizeEnum(entry.fromStatus) }} &rarr; } {{ humanizeEnum(entry.toStatus) }}
+            </p>
+            <p class="timeline-meta">{{ entry.changedByName }} &middot; {{ entry.changedAt | date: 'medium' }}</p>
+            @if (entry.notes) {
+              <p class="timeline-notes">{{ entry.notes }}</p>
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

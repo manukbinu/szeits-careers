@@ -1,0 +1,10 @@
+.rich-text {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

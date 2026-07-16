@@ -1,0 +1,118 @@
+// Shared page-chrome patterns (plain CSS class names, not components — cheaper than a
+// page-header component at the scale of ~8 new Phase 2 screens repeating this shape).
+// Originally duplicated per-component (see create-staff-account.component.scss); extracted here
+// the first time a second feature needed the identical rules.
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .page-header-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+}
+
+.panel {
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+.error-banner,
+.success-banner {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.error-banner {
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}
+
+.success-banner {
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--foreground);
+}
+
+.spinner-row {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 0;
+}
+
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.data-table {
+  width: 100%;
+  background: transparent;
+
+  th,
+  td {
+    background: transparent;
+    color: var(--foreground);
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &.active,
+  &.positive {
+    background: rgba(13, 148, 136, 0.12);
+    color: #0d9488;
+  }
+
+  &.inactive,
+  &.neutral {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--muted);
+  }
+
+  &.negative {
+    background: rgba(220, 38, 38, 0.1);
+    color: #b91c1c;
+  }
+
+  &.warning {
+    background: rgba(217, 119, 6, 0.12);
+    color: #b45309;
+  }
+}

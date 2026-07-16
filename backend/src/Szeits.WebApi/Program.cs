@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
@@ -25,7 +26,11 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<ValidationFilter>();
-});
+})
+    // Phase 2 introduces the first real enum-bearing request/response bodies (VacancyStatus,
+    // EmploymentType, ApplicationStatus, etc.) — without this, System.Text.Json's default
+    // numeric enum (de)serialization rejects the Angular client's string enum values entirely.
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);

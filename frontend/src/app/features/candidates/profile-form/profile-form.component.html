@@ -1,0 +1,195 @@
+@if (isLoading()) {
+  <div class="spinner-row"><mat-spinner diameter="32" /></div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" class="profile-form">
+    <section class="glass panel">
+      <h2>Professional summary</h2>
+      <div class="grid-2">
+        <mat-form-field appearance="outline">
+          <mat-label>Current job title</mat-label>
+          <input matInput formControlName="currentJobTitle" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Current company</mat-label>
+          <input matInput formControlName="currentCompany" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Years of experience</mat-label>
+          <input matInput type="number" formControlName="yearsOfExperience" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Employment preference</mat-label>
+          <mat-select formControlName="employmentPreference">
+            @for (mode of workModes; track mode) {
+              <mat-option [value]="mode">{{ humanizeEnum(mode) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Summary</mat-label>
+        <textarea matInput formControlName="summary" rows="3"></textarea>
+      </mat-form-field>
+      <div class="full-width">
+        <sz-skill-picker label="Skills" [selected]="skills()" (selectedChange)="skills.set($event)" />
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <h2>Location &amp; authorization</h2>
+      <div class="grid-2">
+        <mat-form-field appearance="outline">
+          <mat-label>City</mat-label>
+          <input matInput formControlName="city" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>State / Province</mat-label>
+          <input matInput formControlName="stateProvince" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Address</mat-label>
+          <input matInput formControlName="address" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Preferred location</mat-label>
+          <input matInput formControlName="preferredLocation" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Work authorization</mat-label>
+          <mat-select formControlName="workAuthorizationStatus">
+            @for (status of workAuthorizationStatuses; track status) {
+              <mat-option [value]="status">{{ humanizeEnum(status) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Authorization details</mat-label>
+          <input matInput formControlName="workAuthorizationDetails" />
+        </mat-form-field>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <h2>Links &amp; compensation</h2>
+      <div class="grid-2">
+        <mat-form-field appearance="outline">
+          <mat-label>LinkedIn URL</mat-label>
+          <input matInput formControlName="linkedInUrl" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Portfolio URL</mat-label>
+          <input matInput formControlName="portfolioUrl" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Current salary</mat-label>
+          <input matInput type="number" formControlName="currentSalary" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Expected salary</mat-label>
+          <input matInput type="number" formControlName="expectedSalary" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Currency</mat-label>
+          <input matInput formControlName="salaryCurrency" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Notice period (days)</mat-label>
+          <input matInput type="number" formControlName="noticePeriodDays" />
+        </mat-form-field>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <div class="section-header">
+        <h2>Education</h2>
+        <button mat-button type="button" (click)="addEducation()"><mat-icon>add</mat-icon> Add</button>
+      </div>
+      @for (row of education.controls; track row; let i = $index) {
+        <div [formGroup]="row" class="repeatable-row">
+          <mat-form-field appearance="outline"><mat-label>Institution</mat-label><input matInput formControlName="institutionName" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Degree</mat-label><input matInput formControlName="degree" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Field of study</mat-label><input matInput formControlName="fieldOfStudy" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Start date</mat-label><input matInput type="date" formControlName="startDate" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>End date</mat-label><input matInput type="date" formControlName="endDate" /></mat-form-field>
+          <button mat-icon-button type="button" (click)="removeAt(education, i)"><mat-icon>delete</mat-icon></button>
+        </div>
+      }
+    </section>
+
+    <section class="glass panel">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <button mat-button type="button" (click)="addExperience()"><mat-icon>add</mat-icon> Add</button>
+      </div>
+      @for (row of experience.controls; track row; let i = $index) {
+        <div [formGroup]="row" class="repeatable-row">
+          <mat-form-field appearance="outline"><mat-label>Company</mat-label><input matInput formControlName="companyName" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Job title</mat-label><input matInput formControlName="jobTitle" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Start date</mat-label><input matInput type="date" formControlName="startDate" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>End date</mat-label><input matInput type="date" formControlName="endDate" /></mat-form-field>
+          <mat-checkbox formControlName="isCurrent">Current role</mat-checkbox>
+          <button mat-icon-button type="button" (click)="removeAt(experience, i)"><mat-icon>delete</mat-icon></button>
+        </div>
+      }
+    </section>
+
+    <section class="glass panel">
+      <div class="section-header">
+        <h2>Certifications</h2>
+        <button mat-button type="button" (click)="addCertification()"><mat-icon>add</mat-icon> Add</button>
+      </div>
+      @for (row of certifications.controls; track row; let i = $index) {
+        <div [formGroup]="row" class="repeatable-row">
+          <mat-form-field appearance="outline"><mat-label>Name</mat-label><input matInput formControlName="name" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Issuing organization</mat-label><input matInput formControlName="issuingOrganization" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Issue date</mat-label><input matInput type="date" formControlName="issueDate" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Expiry date</mat-label><input matInput type="date" formControlName="expiryDate" /></mat-form-field>
+          <button mat-icon-button type="button" (click)="removeAt(certifications, i)"><mat-icon>delete</mat-icon></button>
+        </div>
+      }
+    </section>
+
+    <section class="glass panel">
+      <div class="section-header">
+        <h2>Languages</h2>
+        <button mat-button type="button" (click)="addLanguage()"><mat-icon>add</mat-icon> Add</button>
+      </div>
+      @for (row of languages.controls; track row; let i = $index) {
+        <div [formGroup]="row" class="repeatable-row">
+          <mat-form-field appearance="outline"><mat-label>Language</mat-label><input matInput formControlName="languageName" /></mat-form-field>
+          <button mat-icon-button type="button" (click)="removeAt(languages, i)"><mat-icon>delete</mat-icon></button>
+        </div>
+      }
+    </section>
+
+    <section class="glass panel">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <button mat-button type="button" (click)="addProject()"><mat-icon>add</mat-icon> Add</button>
+      </div>
+      @for (row of projects.controls; track row; let i = $index) {
+        <div [formGroup]="row" class="repeatable-row">
+          <mat-form-field appearance="outline"><mat-label>Project name</mat-label><input matInput formControlName="projectName" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Description</mat-label><input matInput formControlName="description" /></mat-form-field>
+          <mat-form-field appearance="outline"><mat-label>Technologies</mat-label><input matInput formControlName="technologiesUsed" /></mat-form-field>
+          <button mat-icon-button type="button" (click)="removeAt(projects, i)"><mat-icon>delete</mat-icon></button>
+        </div>
+      }
+    </section>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <button mat-flat-button type="submit" class="btn-primary shine save-btn" [disabled]="isSubmitting()">
+      @if (isSubmitting()) {
+        <mat-spinner diameter="20" />
+      } @else {
+        <ng-container>
+          <mat-icon>save</mat-icon>
+          Save profile
+        </ng-container>
+      }
+    </button>
+  </form>
+}

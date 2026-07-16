@@ -1,11 +1,21 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
+import { candidateOnboardingCompleteGuard } from './core/auth/candidate-onboarding-complete.guard';
 import { RoleNames } from './core/auth/role-names';
 import { roleGuard } from './core/auth/role.guard';
 import { rootRedirectGuard } from './core/auth/root-redirect.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', canActivate: [rootRedirectGuard], children: [] },
+
+  {
+    path: 'careers',
+    loadComponent: () => import('./layout/public-layout/public-layout.component').then((m) => m.PublicLayoutComponent),
+    children: [
+      { path: '', pathMatch: 'full', loadComponent: () => import('./features/careers/vacancy-list/vacancy-list.component').then((m) => m.VacancyListComponent) },
+      { path: ':slug', loadComponent: () => import('./features/careers/vacancy-detail/vacancy-detail.component').then((m) => m.VacancyDetailComponent) },
+    ],
+  },
 
   {
     path: 'auth',
@@ -44,6 +54,43 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/accounts/create-staff-account/create-staff-account.component').then((m) => m.CreateStaffAccountComponent),
       },
+      {
+        path: 'departments',
+        loadComponent: () => import('./features/departments/department-list/department-list.component').then((m) => m.DepartmentListComponent),
+      },
+      {
+        path: 'vacancies',
+        loadComponent: () => import('./features/vacancies/vacancy-list/vacancy-list.component').then((m) => m.VacancyListComponent),
+      },
+      {
+        path: 'vacancies/new',
+        loadComponent: () => import('./features/vacancies/vacancy-form/vacancy-form.component').then((m) => m.VacancyFormComponent),
+      },
+      {
+        path: 'vacancies/:id',
+        loadComponent: () => import('./features/vacancies/vacancy-detail/vacancy-detail.component').then((m) => m.VacancyDetailComponent),
+      },
+      {
+        path: 'vacancies/:id/edit',
+        loadComponent: () => import('./features/vacancies/vacancy-form/vacancy-form.component').then((m) => m.VacancyFormComponent),
+      },
+      {
+        path: 'candidates',
+        loadComponent: () => import('./features/candidates/candidate-search/candidate-search.component').then((m) => m.CandidateSearchComponent),
+      },
+      {
+        path: 'candidates/:id',
+        loadComponent: () => import('./features/candidates/candidate-detail/candidate-detail.component').then((m) => m.CandidateDetailComponent),
+      },
+      {
+        path: 'applications',
+        loadComponent: () => import('./features/applications/pipeline-board/pipeline-board.component').then((m) => m.PipelineBoardComponent),
+      },
+      {
+        path: 'applications/:id',
+        loadComponent: () =>
+          import('./features/applications/application-detail/application-detail.component').then((m) => m.ApplicationDetailComponent),
+      },
     ],
   },
   {
@@ -52,6 +99,43 @@ export const routes: Routes = [
     loadComponent: () => import('./layout/authenticated-shell/authenticated-shell.component').then((m) => m.AuthenticatedShellComponent),
     children: [
       { path: '', pathMatch: 'full', loadComponent: () => import('./features/dashboard/hr/hr-dashboard.component').then((m) => m.HrDashboardComponent) },
+      {
+        path: 'departments',
+        loadComponent: () => import('./features/departments/department-list/department-list.component').then((m) => m.DepartmentListComponent),
+      },
+      {
+        path: 'vacancies',
+        loadComponent: () => import('./features/vacancies/vacancy-list/vacancy-list.component').then((m) => m.VacancyListComponent),
+      },
+      {
+        path: 'vacancies/new',
+        loadComponent: () => import('./features/vacancies/vacancy-form/vacancy-form.component').then((m) => m.VacancyFormComponent),
+      },
+      {
+        path: 'vacancies/:id',
+        loadComponent: () => import('./features/vacancies/vacancy-detail/vacancy-detail.component').then((m) => m.VacancyDetailComponent),
+      },
+      {
+        path: 'vacancies/:id/edit',
+        loadComponent: () => import('./features/vacancies/vacancy-form/vacancy-form.component').then((m) => m.VacancyFormComponent),
+      },
+      {
+        path: 'candidates',
+        loadComponent: () => import('./features/candidates/candidate-search/candidate-search.component').then((m) => m.CandidateSearchComponent),
+      },
+      {
+        path: 'candidates/:id',
+        loadComponent: () => import('./features/candidates/candidate-detail/candidate-detail.component').then((m) => m.CandidateDetailComponent),
+      },
+      {
+        path: 'applications',
+        loadComponent: () => import('./features/applications/pipeline-board/pipeline-board.component').then((m) => m.PipelineBoardComponent),
+      },
+      {
+        path: 'applications/:id',
+        loadComponent: () =>
+          import('./features/applications/application-detail/application-detail.component').then((m) => m.ApplicationDetailComponent),
+      },
     ],
   },
   {
@@ -63,6 +147,43 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('./features/dashboard/admin/admin-dashboard.component').then((m) => m.AdminDashboardComponent),
+      },
+      {
+        path: 'departments',
+        loadComponent: () => import('./features/departments/department-list/department-list.component').then((m) => m.DepartmentListComponent),
+      },
+      {
+        path: 'vacancies',
+        loadComponent: () => import('./features/vacancies/vacancy-list/vacancy-list.component').then((m) => m.VacancyListComponent),
+      },
+      {
+        path: 'vacancies/new',
+        loadComponent: () => import('./features/vacancies/vacancy-form/vacancy-form.component').then((m) => m.VacancyFormComponent),
+      },
+      {
+        path: 'vacancies/:id',
+        loadComponent: () => import('./features/vacancies/vacancy-detail/vacancy-detail.component').then((m) => m.VacancyDetailComponent),
+      },
+      {
+        path: 'vacancies/:id/edit',
+        loadComponent: () => import('./features/vacancies/vacancy-form/vacancy-form.component').then((m) => m.VacancyFormComponent),
+      },
+      {
+        path: 'candidates',
+        loadComponent: () => import('./features/candidates/candidate-search/candidate-search.component').then((m) => m.CandidateSearchComponent),
+      },
+      {
+        path: 'candidates/:id',
+        loadComponent: () => import('./features/candidates/candidate-detail/candidate-detail.component').then((m) => m.CandidateDetailComponent),
+      },
+      {
+        path: 'applications',
+        loadComponent: () => import('./features/applications/pipeline-board/pipeline-board.component').then((m) => m.PipelineBoardComponent),
+      },
+      {
+        path: 'applications/:id',
+        loadComponent: () =>
+          import('./features/applications/application-detail/application-detail.component').then((m) => m.ApplicationDetailComponent),
       },
     ],
   },
@@ -79,14 +200,36 @@ export const routes: Routes = [
     ],
   },
   {
+    // Full-screen wizard, deliberately NOT wrapped in authenticated-shell — kept as its own top-
+    // level route (not a child of 'candidate') so it isn't itself gated by the completeness
+    // guard below, which would create a redirect loop.
+    path: 'candidate/onboarding',
+    canActivate: [authGuard, roleGuard([RoleNames.Candidate])],
+    loadComponent: () => import('./features/candidates/onboarding/onboarding-wizard.component').then((m) => m.OnboardingWizardComponent),
+  },
+  {
     path: 'candidate',
     canActivate: [authGuard, roleGuard([RoleNames.Candidate])],
     loadComponent: () => import('./layout/authenticated-shell/authenticated-shell.component').then((m) => m.AuthenticatedShellComponent),
     children: [
       {
         path: '',
-        pathMatch: 'full',
-        loadComponent: () => import('./features/dashboard/candidate/candidate-dashboard.component').then((m) => m.CandidateDashboardComponent),
+        canActivate: [candidateOnboardingCompleteGuard],
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () => import('./features/dashboard/candidate/candidate-dashboard.component').then((m) => m.CandidateDashboardComponent),
+          },
+          {
+            path: 'applications',
+            loadComponent: () => import('./features/applications/my-applications/my-applications.component').then((m) => m.MyApplicationsComponent),
+          },
+          {
+            path: 'profile',
+            loadComponent: () => import('./features/candidates/my-profile/my-profile.component').then((m) => m.MyProfileComponent),
+          },
+        ],
       },
     ],
   },

@@ -1,0 +1,23 @@
+<div class="page onboarding-page">
+  <header class="page-header">
+    <h1 class="font-display">Complete your profile</h1>
+    <p class="subtitle">Upload your resume so we can pre-fill your profile — you'll review and edit everything before it's saved.</p>
+  </header>
+
+  @if (!parsedProfile()) {
+    <section class="glass-strong panel">
+      @if (isUploading()) {
+        <div class="spinner-row"><mat-spinner diameter="32" /></div>
+      } @else {
+        <sz-file-upload label="Upload your resume (PDF or DOCX)" (fileSelected)="onFileSelected($event)" />
+        @if (uploadError()) {
+          <p class="error-banner">{{ uploadError() }}</p>
+        }
+        <p class="skip-link"><a (click)="skipUpload()">Skip and enter my details manually</a></p>
+      }
+    </section>
+  } @else {
+    <p class="subtitle">Review and complete the details below, then save to continue.</p>
+    <sz-profile-form mode="onboarding" [initialProfile]="parsedProfile()" (saved)="onProfileSaved()" />
+  }
+</div>

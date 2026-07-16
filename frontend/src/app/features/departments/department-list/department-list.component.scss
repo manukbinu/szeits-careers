@@ -1,0 +1,27 @@
+// Shared page chrome (.page/.panel/.data-table/etc.) lives in styles/_patterns.scss.
+
+.create-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 1rem;
+  align-items: start;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.create-btn {
+  grid-column: 1 / -1;
+  width: fit-content;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .create-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,60 @@
+<div class="page">
+  @if (isLoading()) {
+    <div class="spinner-row"><mat-spinner diameter="32" /></div>
+  } @else if (vacancy(); as vacancy) {
+    <a routerLink="/careers" class="back-link"><mat-icon>arrow_back</mat-icon> All vacancies</a>
+
+    <header class="page-header">
+      <div>
+        <h1 class="font-display">{{ vacancy.title }}</h1>
+        <p class="subtitle">
+          {{ vacancy.departmentName }} &middot; {{ humanizeEnum(vacancy.employmentType) }} &middot; {{ humanizeEnum(vacancy.workMode) }}
+          @if (vacancy.location) { &middot; {{ vacancy.location }} }
+        </p>
+      </div>
+    </header>
+
+    <section class="glass-strong panel apply-panel">
+      @if (applyMessage()) {
+        <p class="success-banner">{{ applyMessage() }}</p>
+      } @else if (!sessionStore.isAuthenticated()) {
+        <button mat-flat-button class="btn-primary shine" (click)="apply()">Log in to apply</button>
+      } @else if (isCandidate()) {
+        <button mat-flat-button class="btn-primary shine" [disabled]="isApplying()" (click)="apply()">
+          @if (isApplying()) { <mat-spinner diameter="20" /> } @else { Apply now }
+        </button>
+        @if (applyError()) {
+          <p class="error-banner">{{ applyError() }}</p>
+        }
+      } @else {
+        <p class="subtitle">Only candidate accounts can apply to vacancies.</p>
+      }
+    </section>
+
+    <section class="glass panel">
+      <h2>About the role</h2>
+      <p class="rich-text">{{ vacancy.description }}</p>
+
+      @if (vacancy.responsibilities) {
+        <h2>Responsibilities</h2>
+        <p class="rich-text">{{ vacancy.responsibilities }}</p>
+      }
+
+      @if (vacancy.requirements) {
+        <h2>Requirements</h2>
+        <p class="rich-text">{{ vacancy.requirements }}</p>
+      }
+
+      @if (vacancy.requiredSkills.length > 0) {
+        <h2>Skills</h2>
+        <div class="skill-chips">
+          @for (skill of vacancy.requiredSkills; track skill.skillId) {
+            <span class="status-badge" [class.positive]="skill.isRequired" [class.neutral]="!skill.isRequired">
+              {{ skill.skillName }}{{ skill.isRequired ? '' : ' (preferred)' }}
+            </span>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

@@ -1,0 +1,16 @@
+<div
+  class="file-drop-zone glass"
+  [class.drag-over]="isDragOver()"
+  (drop)="onDrop($event)"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+>
+  <mat-icon>upload_file</mat-icon>
+  <p>{{ label() }}</p>
+  <button mat-stroked-button type="button" (click)="fileInput.click()">Choose file</button>
+  <input #fileInput type="file" [accept]="accept()" hidden (change)="onFileInputChange($event)" />
+</div>
+
+@if (errorMessage()) {
+  <p class="error-banner">{{ errorMessage() }}</p>
+}

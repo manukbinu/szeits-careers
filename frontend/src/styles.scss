@@ -4,6 +4,7 @@
 @use './styles/tokens';
 @use './styles/theme';
 @use './styles/glassmorphism';
+@use './styles/patterns';
 
 // Self-hosted brand fonts (no Google Fonts CDN call needed for an internal enterprise app).
 // "as *" — these are plain CSS files, not Sass modules, so there's no namespace worth keeping.
