@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, Location } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,7 +7,8 @@ import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { RoleNames } from '../../core/auth/role-names';
 import { SessionStore } from '../../core/auth/session.store';
@@ -87,6 +88,7 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
 export class AuthenticatedShellComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly notificationsService = inject(NotificationsService);
 
   protected readonly sessionStore = inject(SessionStore);
@@ -102,8 +104,24 @@ export class AuthenticatedShellComponent implements OnInit {
     return user.roles.flatMap((role) => NAV_BY_ROLE[role] ?? []);
   });
 
+  protected readonly currentUrl = signal(this.router.url);
+
+  /** Hidden on the 5 role dashboards (bare role root) and anywhere under Reports — everywhere
+   * else gets a back button, per-page, with no need to track individual routes. */
+  protected readonly showBackButton = computed(() => {
+    const path = this.currentUrl().split('?')[0];
+    const segments = path.split('/').filter(Boolean);
+    if (segments.length <= 1) return false;
+    return !segments.includes('reports') && !segments.includes('performance');
+  });
+
   ngOnInit(): void {
     this.loadNotifications();
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => this.currentUrl.set(this.router.url));
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 
   loadNotifications(): void {

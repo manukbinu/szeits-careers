@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -11,6 +12,8 @@ import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 import { EmploymentType, WorkMode, EMPLOYMENT_TYPES, WORK_MODES, humanizeEnum } from '../../../core/models/enums';
 import { ProblemDetails } from '../../../core/models/problem-details.model';
+import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
+import { ConfirmDialogComponent } from '../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { Department } from '../../departments/department.model';
 import { DepartmentsService } from '../../departments/departments.service';
 import { EmployeeListItem } from '../employee.model';
@@ -28,6 +31,7 @@ import { EmployeesService } from '../employees.service';
     MatProgressSpinnerModule,
     MatTableModule,
     RouterLink,
+    HasPermissionDirective,
   ],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.scss',
@@ -35,11 +39,13 @@ import { EmployeesService } from '../employees.service';
 export class EmployeeListComponent implements OnInit {
   private readonly employeesService = inject(EmployeesService);
   private readonly departmentsService = inject(DepartmentsService);
+  private readonly dialog = inject(MatDialog);
 
   protected readonly humanizeEnum = humanizeEnum;
   protected readonly employmentTypes = EMPLOYMENT_TYPES;
   protected readonly workModes = WORK_MODES;
-  protected readonly displayedColumns = ['employeeCode', 'fullName', 'jobTitle', 'departmentName', 'employmentStatus'];
+  protected readonly displayedColumns = ['employeeCode', 'fullName', 'jobTitle', 'departmentName', 'employmentStatus', 'actions'];
+  protected readonly deleteErrorMessage = signal<string | null>(null);
 
   protected readonly form = new FormGroup({
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
@@ -61,6 +67,11 @@ export class EmployeeListComponent implements OnInit {
   ngOnInit(): void {
     this.load();
     this.departmentsService.getAll().subscribe((departments) => this.departments.set(departments));
+  }
+
+  cancel(): void {
+    this.form.reset({ employmentType: 'FullTime', workMode: 'OnSite' });
+    this.errorMessage.set(null);
   }
 
   submit(): void {
@@ -86,6 +97,25 @@ export class EmployeeListComponent implements OnInit {
           const problem = error instanceof HttpErrorResponse ? (error.error as ProblemDetails) : undefined;
           this.errorMessage.set(problem?.title ?? 'Could not add the employee.');
         },
+      });
+  }
+
+  deleteEmployee(employee: EmployeeListItem): void {
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        data: { title: 'Delete employee', message: `Delete ${employee.fullName}? This cannot be undone.`, confirmLabel: 'Delete', destructive: true },
+      })
+      .afterClosed()
+      .subscribe((confirmed) => {
+        if (!confirmed) return;
+        this.deleteErrorMessage.set(null);
+        this.employeesService.delete(employee.id).subscribe({
+          next: () => this.load(),
+          error: (error: unknown) => {
+            const problem = error instanceof HttpErrorResponse ? (error.error as ProblemDetails) : undefined;
+            this.deleteErrorMessage.set(problem?.title ?? 'Could not delete the employee.');
+          },
+        });
       });
   }
 

@@ -181,15 +181,18 @@
       <p class="error-banner">{{ errorMessage() }}</p>
     }
 
-    <button mat-flat-button type="submit" class="btn-primary shine save-btn" [disabled]="isSubmitting()">
-      @if (isSubmitting()) {
-        <mat-spinner diameter="20" />
-      } @else {
-        <ng-container>
+    <div class="form-actions">
+      <button mat-button type="button" (click)="cancel()">Cancel</button>
+      <button mat-flat-button type="submit" class="btn-primary shine save-btn" [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          <mat-spinner diameter="20" />
+        } @else {
           <mat-icon>save</mat-icon>
+        }
+        @if (!isSubmitting()) {
           Save profile
-        </ng-container>
-      }
-    </button>
+        }
+      </button>
+    </div>
   </form>
 }

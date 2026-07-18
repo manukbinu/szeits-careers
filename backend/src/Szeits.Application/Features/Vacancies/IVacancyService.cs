@@ -19,6 +19,8 @@ public interface IVacancyService
 
     Task<VacancyDto> ArchiveAsync(long id, CancellationToken cancellationToken = default);
 
+    Task DeleteAsync(long id, CancellationToken cancellationToken = default);
+
     Task<PagedResult<PublicVacancyListItemDto>> GetPublishedAsync(PublicVacancyFilter filter, int pageNumber, int pageSize, CancellationToken cancellationToken = default);
 
     Task<PublicVacancyDetailDto> GetPublishedBySlugAsync(string slug, CancellationToken cancellationToken = default);

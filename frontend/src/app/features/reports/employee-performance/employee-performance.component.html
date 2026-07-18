@@ -3,10 +3,10 @@
   <p class="subtitle">{{ r.jobTitle }} · {{ r.departmentName }}{{ r.countryName ? ' · ' + r.countryName : '' }}</p>
 
   <div class="stat-grid">
-    <sz-stat-card [value]="r.assignedTasks" label="Assigned tasks" />
-    <sz-stat-card [value]="r.completedTasks" label="Completed tasks" />
-    <sz-stat-card [value]="r.pendingTasks" label="Pending tasks" />
-    <sz-stat-card [value]="r.delayedTasks" label="Delayed tasks" />
+    <sz-stat-card [value]="r.assignedTasks" label="Assigned tasks" [link]="rolePrefix() + '/tasks'" />
+    <sz-stat-card [value]="r.completedTasks" label="Completed tasks" [link]="rolePrefix() + '/tasks'" />
+    <sz-stat-card [value]="r.pendingTasks" label="Pending tasks" [link]="rolePrefix() + '/tasks'" />
+    <sz-stat-card [value]="r.delayedTasks" label="Delayed tasks" [link]="rolePrefix() + '/tasks'" />
     <sz-stat-card [value]="r.averageCompletionDays ?? '—'" label="Avg. completion days" />
     <sz-stat-card [value]="r.productivityScore + '%'" label="Productivity score" />
   </div>

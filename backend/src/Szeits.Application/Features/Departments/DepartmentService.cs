@@ -70,6 +70,20 @@ public class DepartmentService(IUnitOfWork unitOfWork) : IDepartmentService
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task DeleteAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var department = await GetOrThrowAsync(id, cancellationToken);
+
+        if (await unitOfWork.Employees.AnyAsync(e => e.DepartmentId == id, cancellationToken))
+            throw new ConflictException("Cannot delete this department: it still has employees assigned to it.");
+
+        if (await unitOfWork.Projects.AnyAsync(p => p.DepartmentId == id, cancellationToken))
+            throw new ConflictException("Cannot delete this department: it still has projects assigned to it.");
+
+        unitOfWork.Departments.Remove(department);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
     private async Task EnsureManagerExistsAsync(long? managerEmployeeId, CancellationToken cancellationToken)
     {
         if (managerEmployeeId is not null && await unitOfWork.Employees.GetByIdAsync(managerEmployeeId.Value, cancellationToken) is null)

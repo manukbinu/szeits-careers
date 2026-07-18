@@ -52,4 +52,8 @@ export class CandidatesService {
   resumeDownloadUrl(id: number): string {
     return `${BASE_URL}/${id}/resume`;
   }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${BASE_URL}/${id}`);
+  }
 }

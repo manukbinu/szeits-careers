@@ -7,9 +7,6 @@
         <h1 class="font-display">{{ application.candidateName }}</h1>
         <p class="subtitle">Applied for {{ application.vacancyTitle }} &middot; <sz-status-badge [status]="application.status" /></p>
       </div>
-      <div class="page-header-actions">
-        <a mat-button [routerLink]="['/', 'candidates']">All candidates</a>
-      </div>
     </header>
 
     @if (errorMessage()) {
@@ -49,7 +46,7 @@
                 Round {{ interview.round }} &middot; {{ humanizeEnum(interview.roundCategory) }} &middot; {{ humanizeEnum(interview.mode) }}
               </p>
               <p class="timeline-meta">
-                {{ interview.interviewerName }} &middot; {{ interview.scheduledAtUtc | date: 'medium' }} &middot; {{ humanizeEnum(interview.status) }}
+                {{ interview.interviewerName }} &middot; {{ interview.scheduledAtUtc | date: 'dd/MM/yyyy HH:mm' }} &middot; {{ humanizeEnum(interview.status) }}
               </p>
               @if (interview.feedback) {
                 <p class="timeline-notes">{{ interview.outcome ? humanizeEnum(interview.outcome) + ': ' : '' }}{{ interview.feedback }}</p>
@@ -107,13 +104,16 @@
           <input matInput formControlName="locationOrMeetingLink" />
         </mat-form-field>
 
-        <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isScheduling()">
-          @if (isScheduling()) {
-            <mat-spinner diameter="20" />
-          } @else {
-            Schedule interview
-          }
-        </button>
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancelSchedule()">Cancel</button>
+          <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isScheduling()">
+            @if (isScheduling()) {
+              <mat-spinner diameter="20" />
+            } @else {
+              Schedule interview
+            }
+          </button>
+        </div>
       </form>
 
       @if (scheduleError()) {
@@ -129,7 +129,7 @@
             <p class="timeline-status">
               @if (entry.fromStatus) { {{ humanizeEnum(entry.fromStatus) }} &rarr; } {{ humanizeEnum(entry.toStatus) }}
             </p>
-            <p class="timeline-meta">{{ entry.changedByName }} &middot; {{ entry.changedAt | date: 'medium' }}</p>
+            <p class="timeline-meta">{{ entry.changedByName }} &middot; {{ entry.changedAt | date: 'dd/MM/yyyy HH:mm' }}</p>
             @if (entry.notes) {
               <p class="timeline-notes">{{ entry.notes }}</p>
             }

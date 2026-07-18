@@ -39,4 +39,8 @@ export class EmployeesService {
   terminate(id: number, request: TerminateEmployeeRequest): Observable<Employee> {
     return this.http.put<Employee>(`${BASE_URL}/${id}/terminate`, request);
   }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${BASE_URL}/${id}`);
+  }
 }

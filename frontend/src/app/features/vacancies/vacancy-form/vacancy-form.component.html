@@ -98,16 +98,19 @@
         <sz-skill-picker label="Required skills" [selected]="requiredSkills()" (selectedChange)="requiredSkills.set($event)" />
       </div>
 
-      <button mat-flat-button type="submit" class="btn-primary shine create-btn span-2" [disabled]="isSubmitting()">
-        @if (isSubmitting()) {
-          <mat-spinner diameter="20" />
-        } @else {
-          <ng-container>
+      <div class="span-2 form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <mat-spinner diameter="20" />
+          } @else {
             <mat-icon>save</mat-icon>
+          }
+          @if (!isSubmitting()) {
             {{ isEditMode ? 'Save changes' : 'Create vacancy' }}
-          </ng-container>
-        }
-      </button>
+          }
+        </button>
+      </div>
     </form>
 
     @if (errorMessage()) {

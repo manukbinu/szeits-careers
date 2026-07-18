@@ -24,4 +24,8 @@ export class ProjectsService {
   update(id: number, request: UpdateProjectRequest): Observable<Project> {
     return this.http.put<Project>(`${BASE_URL}/${id}`, request);
   }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${BASE_URL}/${id}`);
+  }
 }

@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -14,7 +15,7 @@ import { Vacancy } from '../vacancy.model';
 
 @Component({
   selector: 'sz-vacancy-detail',
-  imports: [MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, StatusBadgeComponent],
+  imports: [DatePipe, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, StatusBadgeComponent],
   templateUrl: './vacancy-detail.component.html',
   styleUrl: './vacancy-detail.component.scss',
 })

@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { ApplicationStatus, INTERVIEW_MODES, ROUND_CATEGORIES, InterviewMode, RoundCategory, humanizeEnum } from '../../../core/models/enums';
 import { ProblemDetails } from '../../../core/models/problem-details.model';
 import { StatusBadgeComponent } from '../../../shared/ui/status-badge/status-badge.component';
@@ -42,7 +42,6 @@ const NEXT_STATUSES: Record<ApplicationStatus, ApplicationStatus[]> = {
     MatInputModule,
     MatProgressSpinnerModule,
     MatSelectModule,
-    RouterLink,
     StatusBadgeComponent,
   ],
   templateUrl: './application-detail.component.html',
@@ -86,6 +85,11 @@ export class ApplicationDetailComponent implements OnInit {
   ngOnInit(): void {
     this.load();
     this.employeesService.getAll().subscribe((interviewers) => this.interviewers.set(interviewers));
+  }
+
+  cancelSchedule(): void {
+    this.scheduleForm.reset({ round: 1, roundCategory: 'Screening', mode: 'Video', durationMinutes: 30 });
+    this.scheduleError.set(null);
   }
 
   scheduleInterview(): void {

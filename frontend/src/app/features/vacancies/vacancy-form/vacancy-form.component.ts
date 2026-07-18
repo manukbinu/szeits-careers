@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -36,6 +37,7 @@ import { VacancyFormRequest } from '../vacancy.model';
 export class VacancyFormComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly departmentsService = inject(DepartmentsService);
   private readonly vacanciesService = inject(VacanciesService);
 
@@ -147,6 +149,10 @@ export class VacancyFormComponent implements OnInit {
         this.errorMessage.set(problem?.title ?? 'Could not save the vacancy.');
       },
     });
+  }
+
+  cancel(): void {
+    this.location.back();
   }
 }
 

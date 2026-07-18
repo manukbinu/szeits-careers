@@ -8,7 +8,6 @@
         <p class="subtitle">{{ employee.employeeCode }} &middot; {{ employee.jobTitle }} &middot; <sz-status-badge [status]="employee.employmentStatus" /></p>
       </div>
       <div class="page-header-actions">
-        <a mat-button [routerLink]="['..']">All employees</a>
         <a mat-stroked-button [routerLink]="['performance']" *appHasPermission="'reports.viewAllPerformance'">View performance</a>
         @if (employee.employmentStatus !== 'Terminated') {
           <button mat-stroked-button color="warn" (click)="terminate()">Terminate</button>
@@ -92,13 +91,16 @@
           <input matInput formControlName="salaryCurrency" placeholder="AED" />
         </mat-form-field>
 
-        <button mat-flat-button type="submit" class="btn-primary shine save-btn" [disabled]="isSaving()">
-          @if (isSaving()) {
-            <mat-spinner diameter="20" />
-          } @else {
-            Save changes
-          }
-        </button>
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-flat-button type="submit" class="btn-primary shine save-btn" [disabled]="isSaving()">
+            @if (isSaving()) {
+              <mat-spinner diameter="20" />
+            } @else {
+              Save changes
+            }
+          </button>
+        </div>
       </form>
     </section>
   }

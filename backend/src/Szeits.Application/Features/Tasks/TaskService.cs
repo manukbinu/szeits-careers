@@ -169,6 +169,15 @@ public class TaskService(
         return task.Comments.OrderBy(c => c.CreatedAt).Select(ToCommentDto).ToList();
     }
 
+    public async Task DeleteAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var task = await unitOfWork.Tasks.GetByIdAsync(id, cancellationToken)
+            ?? throw new NotFoundException(nameof(TaskItem), id);
+
+        unitOfWork.Tasks.Remove(task);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
     private void EnsureCanView(TaskItem task)
     {
         if (currentUserService.HasPermission(PermissionCodes.TasksViewAll)) return;

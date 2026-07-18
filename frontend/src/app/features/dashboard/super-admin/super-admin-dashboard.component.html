@@ -2,10 +2,10 @@
 <p class="subtitle">Super Admin overview — company-wide analytics and system administration.</p>
 
 <div class="stat-grid">
-  <sz-stat-card [value]="report()?.totalCandidates" label="Total candidates" />
-  <sz-stat-card [value]="report()?.totalEmployees" label="Total employees" />
-  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" />
-  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" />
+  <sz-stat-card [value]="report()?.totalCandidates" label="Total candidates" link="/super-admin/candidates" />
+  <sz-stat-card [value]="report()?.totalEmployees" label="Total employees" link="/super-admin/employees" />
+  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" link="/super-admin/vacancies" [queryParams]="{ status: 'Published' }" />
+  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" link="/super-admin/tasks" />
 </div>
 
 <p class="placeholder-note">Manage HR and Admin accounts under "Staff accounts" in the sidebar.</p>

@@ -81,4 +81,12 @@ public class TasksController(ITaskService taskService) : ControllerBase
         var comments = await taskService.GetCommentsAsync(id, cancellationToken);
         return Ok(comments);
     }
+
+    [HttpDelete("{id:long}")]
+    [Authorize(Policy = PermissionCodes.TasksDelete)]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        await taskService.DeleteAsync(id, cancellationToken);
+        return NoContent();
+    }
 }

@@ -50,4 +50,12 @@ public class EmployeesController(IEmployeeService employeeService) : ControllerB
         var employee = await employeeService.TerminateAsync(id, request, cancellationToken);
         return Ok(employee);
     }
+
+    [HttpDelete("{id:long}")]
+    [Authorize(Policy = PermissionCodes.EmployeesDelete)]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        await employeeService.DeleteAsync(id, cancellationToken);
+        return NoContent();
+    }
 }

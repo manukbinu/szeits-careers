@@ -28,16 +28,19 @@
         </mat-select>
       </mat-form-field>
 
-      <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isSubmitting()">
-        @if (isSubmitting()) {
-          <mat-spinner diameter="20" />
-        } @else {
-          <ng-container>
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <mat-spinner diameter="20" />
+          } @else {
             <mat-icon>add</mat-icon>
+          }
+          @if (!isSubmitting()) {
             Add department
-          </ng-container>
-        }
-      </button>
+          }
+        </button>
+      </div>
     </form>
 
     @if (errorMessage()) {
@@ -104,6 +107,12 @@
             <button mat-button (click)="toggleActive(department)">
               {{ department.isActive ? 'Deactivate' : 'Reactivate' }}
             </button>
+            <button mat-icon-button (click)="editDepartment(department)" aria-label="Edit department" *appHasPermission="'departments.manage'">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="deleteDepartment(department)" aria-label="Delete department" *appHasPermission="'departments.manage'">
+              <mat-icon>delete</mat-icon>
+            </button>
           </td>
         </ng-container>
 
@@ -113,6 +122,10 @@
 
       @if (departments().length === 0) {
         <p class="empty-state">No departments yet.</p>
+      }
+
+      @if (deleteErrorMessage()) {
+        <p class="error-banner">{{ deleteErrorMessage() }}</p>
       }
     }
   </section>

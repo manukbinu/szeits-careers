@@ -26,4 +26,6 @@ public interface ICandidateService
     Task<CandidateProfileDto> UpdateAsync(long id, UpdateCandidateProfileRequest request, CancellationToken cancellationToken = default);
 
     Task<(Stream Content, string FileName)> GetResumeStreamAsync(long id, CancellationToken cancellationToken = default);
+
+    Task DeleteAsync(long id, CancellationToken cancellationToken = default);
 }

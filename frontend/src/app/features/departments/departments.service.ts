@@ -28,4 +28,8 @@ export class DepartmentsService {
   reactivate(id: number): Observable<void> {
     return this.http.put<void>(`${BASE_URL}/${id}/reactivate`, {});
   }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${BASE_URL}/${id}`);
+  }
 }

@@ -15,4 +15,6 @@ public interface IDepartmentService
     Task DeactivateAsync(long id, CancellationToken cancellationToken = default);
 
     Task ReactivateAsync(long id, CancellationToken cancellationToken = default);
+
+    Task DeleteAsync(long id, CancellationToken cancellationToken = default);
 }

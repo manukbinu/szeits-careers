@@ -92,6 +92,15 @@ export class ProfileFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.loadProfile();
+  }
+
+  cancel(): void {
+    this.errorMessage.set(null);
+    this.loadProfile();
+  }
+
+  private loadProfile(): void {
     const preset = this.initialProfile();
     if (preset) {
       this.applyProfile(preset);

@@ -1,9 +1,11 @@
+import { formatDate } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ChartConfiguration } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { ThemeService } from '../../../core/theme/theme.service';
@@ -30,7 +32,9 @@ import { DashboardReport, ReportExportFormat, ReportExportType, ReportsService }
 export class DashboardReportComponent implements OnInit {
   private readonly reportsService = inject(ReportsService);
   private readonly themeService = inject(ThemeService);
+  private readonly router = inject(Router);
 
+  protected readonly rolePrefix = computed(() => '/' + this.router.url.split('/')[1]);
   protected readonly report = signal<DashboardReport | null>(null);
   protected readonly exportType = new FormControl<ReportExportType>('Dashboard', { nonNullable: true });
 
@@ -78,6 +82,6 @@ export class DashboardReportComponent implements OnInit {
   }
 
   private monthLabel(year: number, month: number): string {
-    return new Date(year, month - 1, 1).toLocaleDateString(undefined, { month: 'short', year: '2-digit' });
+    return formatDate(new Date(year, month - 1, 1), 'MM/yyyy', 'en-US');
   }
 }

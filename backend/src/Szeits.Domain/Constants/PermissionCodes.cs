@@ -12,9 +12,11 @@ public static class PermissionCodes
     public const string VacanciesPublish = "vacancies.publish";
     public const string VacanciesClose = "vacancies.close";
     public const string VacanciesArchive = "vacancies.archive";
+    public const string VacanciesDelete = "vacancies.delete";
 
     public const string CandidatesView = "candidates.view";
     public const string CandidatesEdit = "candidates.edit";
+    public const string CandidatesDelete = "candidates.delete";
 
     public const string ApplicationsReview = "applications.review";
     public const string ApplicationsApprove = "applications.approve";
@@ -34,6 +36,7 @@ public static class PermissionCodes
     public const string EmployeesCreate = "employees.create";
     public const string EmployeesEdit = "employees.edit";
     public const string EmployeesTerminate = "employees.terminate";
+    public const string EmployeesDelete = "employees.delete";
 
     public const string DepartmentsManage = "departments.manage";
 
@@ -44,6 +47,7 @@ public static class PermissionCodes
     public const string TasksCreate = "tasks.create";
     public const string TasksAssign = "tasks.assign";
     public const string TasksEdit = "tasks.edit";
+    public const string TasksDelete = "tasks.delete";
     public const string TasksViewOwn = "tasks.viewOwn";
     public const string TasksUpdateOwnStatus = "tasks.updateOwnStatus";
     public const string TasksComment = "tasks.comment";

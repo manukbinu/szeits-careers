@@ -47,17 +47,22 @@ public class DbInitializer(
         logger.LogInformation("Seeded {Count} roles", RoleNames.All.Count);
     }
 
+    /// <summary>Diffs against PermissionCodes rather than early-returning once any row exists, so
+    /// permission codes added after go-live reach an already-seeded database on the next
+    /// startup instead of being silently skipped forever.</summary>
     private async Task SeedPermissionsAsync(CancellationToken cancellationToken)
     {
-        if (await context.Permissions.IgnoreQueryFilters().AnyAsync(cancellationToken)) return;
-
         var codes = typeof(PermissionCodes)
             .GetFields(BindingFlags.Public | BindingFlags.Static)
             .Where(f => f.FieldType == typeof(string))
             .Select(f => (string)f.GetValue(null)!)
             .ToList();
 
-        var permissions = codes.Select(code => new Permission
+        var existingCodes = await context.Permissions.IgnoreQueryFilters().Select(p => p.Code).ToListAsync(cancellationToken);
+        var missingCodes = codes.Except(existingCodes).ToList();
+        if (missingCodes.Count == 0) return;
+
+        var permissions = missingCodes.Select(code => new Permission
         {
             Code = code,
             Module = code.Contains('.') ? code[..code.IndexOf('.')] : code,
@@ -66,15 +71,19 @@ public class DbInitializer(
 
         context.Permissions.AddRange(permissions);
         await context.SaveChangesAsync(cancellationToken);
-        logger.LogInformation("Seeded {Count} permissions", codes.Count);
+        logger.LogInformation("Seeded {Count} permissions", missingCodes.Count);
     }
 
+    /// <summary>Diffs against RolePermissionMatrix rather than early-returning once any row
+    /// exists, so grants for newly added permission codes reach an already-seeded database on
+    /// the next startup instead of being silently skipped forever.</summary>
     private async Task SeedRolePermissionsAsync(CancellationToken cancellationToken)
     {
-        if (await context.RolePermissions.IgnoreQueryFilters().AnyAsync(cancellationToken)) return;
-
         var roles = await context.Roles.IgnoreQueryFilters().ToDictionaryAsync(r => r.Name, cancellationToken);
         var permissions = await context.Permissions.IgnoreQueryFilters().ToDictionaryAsync(p => p.Code, cancellationToken);
+        var existingGrants = await context.RolePermissions.IgnoreQueryFilters()
+            .Select(rp => new { rp.RoleId, rp.PermissionId })
+            .ToHashSetAsync(cancellationToken);
 
         var rolePermissions = new List<RolePermission>();
         foreach (var (roleName, permissionCodes) in RolePermissionMatrix.ByRole)
@@ -84,6 +93,7 @@ public class DbInitializer(
             foreach (var code in permissionCodes)
             {
                 if (!permissions.TryGetValue(code, out var permission)) continue;
+                if (existingGrants.Contains(new { RoleId = role.Id, PermissionId = permission.Id })) continue;
 
                 rolePermissions.Add(new RolePermission
                 {
@@ -93,6 +103,8 @@ public class DbInitializer(
                 });
             }
         }
+
+        if (rolePermissions.Count == 0) return;
 
         context.RolePermissions.AddRange(rolePermissions);
         await context.SaveChangesAsync(cancellationToken);

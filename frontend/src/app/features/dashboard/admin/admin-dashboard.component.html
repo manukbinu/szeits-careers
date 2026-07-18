@@ -2,8 +2,8 @@
 <p class="subtitle">Admin overview — recruitment and employee management.</p>
 
 <div class="stat-grid">
-  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" />
-  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" />
-  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" />
-  <sz-stat-card [value]="report()?.completedTasks" label="Completed tasks" />
+  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" link="/admin/vacancies" [queryParams]="{ status: 'Published' }" />
+  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" link="/admin/applications" />
+  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" link="/admin/tasks" />
+  <sz-stat-card [value]="report()?.completedTasks" label="Completed tasks" link="/admin/tasks" />
 </div>

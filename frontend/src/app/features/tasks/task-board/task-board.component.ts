@@ -3,6 +3,7 @@ import { CdkDragDrop, DragDropModule, moveItemInArray, transferArrayItem } from 
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -11,6 +12,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { RouterLink } from '@angular/router';
 import { TASK_PRIORITIES, TASK_STATUSES, TaskItemStatus, TaskPriority, humanizeEnum } from '../../../core/models/enums';
 import { ProblemDetails } from '../../../core/models/problem-details.model';
+import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
+import { ConfirmDialogComponent } from '../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { EmployeeListItem } from '../../employees/employee.model';
 import { EmployeesService } from '../../employees/employees.service';
 import { ProjectListItem } from '../../projects/project.model';
@@ -30,6 +33,7 @@ import { TasksService } from '../tasks.service';
     MatIconModule,
     MatProgressSpinnerModule,
     RouterLink,
+    HasPermissionDirective,
   ],
   templateUrl: './task-board.component.html',
   styleUrl: './task-board.component.scss',
@@ -38,6 +42,7 @@ export class TaskBoardComponent implements OnInit {
   private readonly tasksService = inject(TasksService);
   private readonly projectsService = inject(ProjectsService);
   private readonly employeesService = inject(EmployeesService);
+  private readonly dialog = inject(MatDialog);
 
   protected readonly humanizeEnum = humanizeEnum;
   protected readonly columns = TASK_STATUSES;
@@ -99,6 +104,11 @@ export class TaskBoardComponent implements OnInit {
     });
   }
 
+  cancelCreate(): void {
+    this.createForm.reset({ priority: 'Medium' });
+    this.createError.set(null);
+  }
+
   createTask(): void {
     if (this.createForm.invalid) {
       this.createForm.markAllAsTouched();
@@ -129,6 +139,28 @@ export class TaskBoardComponent implements OnInit {
           const problem = error instanceof HttpErrorResponse ? (error.error as ProblemDetails) : undefined;
           this.createError.set(problem?.title ?? 'Could not create the task.');
         },
+      });
+  }
+
+  deleteTask(event: Event, task: TaskListItem): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        data: { title: 'Delete task', message: `Delete "${task.title}"? This cannot be undone.`, confirmLabel: 'Delete', destructive: true },
+      })
+      .afterClosed()
+      .subscribe((confirmed) => {
+        if (!confirmed) return;
+        this.errorMessage.set(null);
+        this.tasksService.delete(task.id).subscribe({
+          next: () => this.load(),
+          error: (error: unknown) => {
+            const problem = error instanceof HttpErrorResponse ? (error.error as ProblemDetails) : undefined;
+            this.errorMessage.set(problem?.title ?? 'Could not delete the task.');
+          },
+        });
       });
   }
 

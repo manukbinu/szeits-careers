@@ -71,16 +71,19 @@
         <input matInput type="date" formControlName="dueDate" />
       </mat-form-field>
 
-      <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isCreating()">
-        @if (isCreating()) {
-          <mat-spinner diameter="20" />
-        } @else {
-          <ng-container>
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancelCreate()">Cancel</button>
+        <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isCreating()">
+          @if (isCreating()) {
+            <mat-spinner diameter="20" />
+          } @else {
             <mat-icon>add</mat-icon>
+          }
+          @if (!isCreating()) {
             Assign task
-          </ng-container>
-        }
-      </button>
+          }
+        </button>
+      </div>
     </form>
 
     @if (createError()) {
@@ -109,6 +112,16 @@
           >
             @for (task of column.tasks; track task.id) {
               <a class="glass-strong board-card" cdkDrag [routerLink]="[task.id]">
+                <button
+                  mat-icon-button
+                  class="card-delete-btn"
+                  aria-label="Delete task"
+                  *appHasPermission="'tasks.delete'"
+                  (mousedown)="$event.stopPropagation()"
+                  (click)="deleteTask($event, task)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
                 <p class="task-title">{{ task.title }}</p>
                 <p class="task-meta">{{ task.assignedToEmployeeName }}<span class="priority" [class]="task.priority">{{ humanizeEnum(task.priority) }}</span></p>
                 @if (task.projectName) {

@@ -71,4 +71,12 @@ public class VacanciesController(IVacancyService vacancyService) : ControllerBas
         var vacancy = await vacancyService.ArchiveAsync(id, cancellationToken);
         return Ok(vacancy);
     }
+
+    [HttpDelete("{id:long}")]
+    [Authorize(Policy = PermissionCodes.VacanciesDelete)]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        await vacancyService.DeleteAsync(id, cancellationToken);
+        return NoContent();
+    }
 }

@@ -130,6 +130,17 @@ public class VacancyService(IUnitOfWork unitOfWork, TimeProvider timeProvider) :
         return ToDto(vacancy);
     }
 
+    public async Task DeleteAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var vacancy = await GetOrThrowAsync(id, cancellationToken);
+
+        if (await unitOfWork.Applications.AnyAsync(a => a.VacancyId == id, cancellationToken))
+            throw new ConflictException("Cannot delete this vacancy: it still has job applications.");
+
+        unitOfWork.Vacancies.Remove(vacancy);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
     private async Task EnsureDepartmentExistsAsync(long departmentId, CancellationToken cancellationToken)
     {
         if (!await unitOfWork.Departments.AnyAsync(d => d.Id == departmentId, cancellationToken))

@@ -57,6 +57,18 @@ public class ProjectService(IUnitOfWork unitOfWork) : IProjectService
         return await GetByIdAsync(id, cancellationToken);
     }
 
+    public async Task DeleteAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var project = await unitOfWork.Projects.GetByIdAsync(id, cancellationToken)
+            ?? throw new NotFoundException(nameof(Project), id);
+
+        if (await unitOfWork.Tasks.AnyAsync(t => t.ProjectId == id, cancellationToken))
+            throw new ConflictException("Cannot delete this project: it still has tasks assigned to it.");
+
+        unitOfWork.Projects.Remove(project);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
     private async Task EnsureDepartmentAndOwnerExistAsync(long? departmentId, long? ownerEmployeeId, CancellationToken cancellationToken)
     {
         if (departmentId is not null && await unitOfWork.Departments.GetByIdAsync(departmentId.Value, cancellationToken) is null)

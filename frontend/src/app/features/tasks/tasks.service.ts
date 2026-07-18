@@ -58,4 +58,8 @@ export class TasksService {
   getComments(id: number): Observable<TaskComment[]> {
     return this.http.get<TaskComment[]>(`${BASE_URL}/${id}/comments`);
   }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${BASE_URL}/${id}`);
+  }
 }

@@ -35,16 +35,19 @@
         </mat-select>
       </mat-form-field>
 
-      <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isSubmitting()">
-        @if (isSubmitting()) {
-          <mat-spinner diameter="20" />
-        } @else {
-          <ng-container>
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <mat-spinner diameter="20" />
+          } @else {
             <mat-icon>person_add</mat-icon>
+          }
+          @if (!isSubmitting()) {
             Create account
-          </ng-container>
-        }
-      </button>
+          }
+        </button>
+      </div>
     </form>
 
     @if (errorMessage()) {

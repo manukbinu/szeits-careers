@@ -129,6 +129,17 @@ public class CandidateService(
         return await ReadResumeAsync(candidate, cancellationToken);
     }
 
+    public async Task DeleteAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var candidate = await GetOrThrowAsync(id, cancellationToken);
+
+        if (await unitOfWork.Applications.AnyAsync(a => a.CandidateId == id, cancellationToken))
+            throw new ConflictException("Cannot delete this candidate: they still have job applications.");
+
+        unitOfWork.Candidates.Remove(candidate);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
     private async Task<(Stream Content, string FileName)> ReadResumeAsync(Candidate candidate, CancellationToken cancellationToken)
     {
         if (candidate.ResumeFileUrl is null || candidate.ResumeFileName is null)

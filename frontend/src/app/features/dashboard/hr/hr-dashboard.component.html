@@ -2,8 +2,8 @@
 <p class="subtitle">HR overview — recruitment pipeline and employee management.</p>
 
 <div class="stat-grid">
-  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" />
-  <sz-stat-card [value]="report()?.pendingReviews" label="Pending reviews" />
-  <sz-stat-card [value]="report()?.selectedCandidates" label="Selected candidates" />
-  <sz-stat-card [value]="report()?.newEmployeesLast30Days" label="New employees" />
+  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" link="/hr/applications" />
+  <sz-stat-card [value]="report()?.pendingReviews" label="Pending reviews" link="/hr/applications" />
+  <sz-stat-card [value]="report()?.selectedCandidates" label="Selected candidates" link="/hr/applications" />
+  <sz-stat-card [value]="report()?.newEmployeesLast30Days" label="New employees" link="/hr/employees" />
 </div>

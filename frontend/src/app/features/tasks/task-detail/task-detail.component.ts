@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { SessionStore } from '../../../core/auth/session.store';
 import { TASK_PRIORITIES, TASK_STATUSES, TASK_STATUS_TRANSITIONS, TaskItemStatus, TaskPriority, humanizeEnum } from '../../../core/models/enums';
 import { ProblemDetails } from '../../../core/models/problem-details.model';
@@ -34,7 +34,6 @@ import { TasksService } from '../tasks.service';
     MatSelectModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    RouterLink,
     StatusBadgeComponent,
     HasPermissionDirective,
     FileUploadComponent,
@@ -97,6 +96,11 @@ export class TaskDetailComponent implements OnInit {
       this.projectsService.getAll().subscribe((projects) => this.projects.set(projects));
       this.employeesService.getAll().subscribe((employees) => this.employees.set(employees));
     }
+    this.load();
+  }
+
+  cancelEdits(): void {
+    this.errorMessage.set(null);
     this.load();
   }
 

@@ -38,4 +38,11 @@ public class ProjectsController(IProjectService projectService) : ControllerBase
         var project = await projectService.UpdateAsync(id, request, cancellationToken);
         return Ok(project);
     }
+
+    [HttpDelete("{id:long}")]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        await projectService.DeleteAsync(id, cancellationToken);
+        return NoContent();
+    }
 }

@@ -48,16 +48,19 @@
         <input matInput type="date" formControlName="endDate" />
       </mat-form-field>
 
-      <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isSubmitting()">
-        @if (isSubmitting()) {
-          <mat-spinner diameter="20" />
-        } @else {
-          <ng-container>
+      <div class="form-actions">
+        <button mat-button type="button" (click)="cancel()">Cancel</button>
+        <button mat-flat-button type="submit" class="btn-primary shine create-btn" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <mat-spinner diameter="20" />
+          } @else {
             <mat-icon>add</mat-icon>
+          }
+          @if (!isSubmitting()) {
             Add project
-          </ng-container>
-        }
-      </button>
+          }
+        </button>
+      </div>
     </form>
 
     @if (errorMessage()) {
@@ -92,12 +95,28 @@
           <td mat-cell *matCellDef="let project">{{ humanizeEnum(project.status) }}</td>
         </ng-container>
 
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let project">
+            <button mat-icon-button (click)="editProject(project)" aria-label="Edit project" *appHasPermission="'departments.manage'">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="deleteProject(project)" aria-label="Delete project" *appHasPermission="'departments.manage'">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
       </table>
 
       @if (projects().length === 0) {
         <p class="empty-state">No projects yet.</p>
+      }
+
+      @if (deleteErrorMessage()) {
+        <p class="error-banner">{{ deleteErrorMessage() }}</p>
       }
     }
   </section>

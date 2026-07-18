@@ -1,5 +1,6 @@
+import { formatDate } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ChartConfiguration } from 'chart.js';
@@ -22,7 +23,9 @@ export class EmployeePerformanceComponent implements OnInit {
   private readonly reportsService = inject(ReportsService);
   private readonly sessionStore = inject(SessionStore);
   private readonly themeService = inject(ThemeService);
+  private readonly router = inject(Router);
 
+  protected readonly rolePrefix = computed(() => '/' + this.router.url.split('/')[1]);
   protected readonly report = signal<EmployeePerformanceReport | null>(null);
   protected readonly employeeId = signal<number | null>(null);
 
@@ -63,10 +66,10 @@ export class EmployeePerformanceComponent implements OnInit {
   }
 
   private weekLabel(weekStart: string): string {
-    return new Date(weekStart).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return formatDate(new Date(weekStart), 'dd/MM', 'en-US');
   }
 
   private monthLabel(year: number, month: number): string {
-    return new Date(year, month - 1, 1).toLocaleDateString(undefined, { month: 'short', year: '2-digit' });
+    return formatDate(new Date(year, month - 1, 1), 'MM/yyyy', 'en-US');
   }
 }

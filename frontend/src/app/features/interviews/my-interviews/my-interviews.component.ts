@@ -38,6 +38,11 @@ export class MyInterviewsComponent implements OnInit {
     this.load();
   }
 
+  cancelFeedback(): void {
+    this.feedbackForm.reset({ rating: 3, outcome: 'Pending' });
+    this.errorMessage.set(null);
+  }
+
   submitFeedback(interview: Interview): void {
     if (this.feedbackForm.invalid) {
       this.feedbackForm.markAllAsTouched();

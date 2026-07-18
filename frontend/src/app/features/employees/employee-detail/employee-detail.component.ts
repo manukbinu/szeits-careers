@@ -108,6 +108,11 @@ export class EmployeeDetailComponent implements OnInit {
       });
   }
 
+  cancel(): void {
+    this.errorMessage.set(null);
+    this.load();
+  }
+
   terminate(): void {
     const employee = this.employee();
     if (!employee) return;

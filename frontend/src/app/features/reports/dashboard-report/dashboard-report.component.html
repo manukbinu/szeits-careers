@@ -2,14 +2,14 @@
 <p class="subtitle">Recruitment and task-completion trends across the organization.</p>
 
 <div class="stat-grid">
-  <sz-stat-card [value]="report()?.totalCandidates" label="Total candidates" />
-  <sz-stat-card [value]="report()?.totalEmployees" label="Total employees" />
-  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" />
-  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" />
-  <sz-stat-card [value]="report()?.pendingReviews" label="Pending reviews" />
-  <sz-stat-card [value]="report()?.selectedCandidates" label="Selected candidates" />
-  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" />
-  <sz-stat-card [value]="report()?.delayedTasks" label="Delayed tasks" />
+  <sz-stat-card [value]="report()?.totalCandidates" label="Total candidates" [link]="rolePrefix() + '/candidates'" />
+  <sz-stat-card [value]="report()?.totalEmployees" label="Total employees" [link]="rolePrefix() + '/employees'" />
+  <sz-stat-card [value]="report()?.activeVacancies" label="Active vacancies" [link]="rolePrefix() + '/vacancies'" [queryParams]="{ status: 'Published' }" />
+  <sz-stat-card [value]="report()?.totalApplications" label="Total applications" [link]="rolePrefix() + '/applications'" />
+  <sz-stat-card [value]="report()?.pendingReviews" label="Pending reviews" [link]="rolePrefix() + '/applications'" />
+  <sz-stat-card [value]="report()?.selectedCandidates" label="Selected candidates" [link]="rolePrefix() + '/applications'" />
+  <sz-stat-card [value]="report()?.activeTasks" label="Active tasks" [link]="rolePrefix() + '/tasks'" />
+  <sz-stat-card [value]="report()?.delayedTasks" label="Delayed tasks" [link]="rolePrefix() + '/tasks'" />
 </div>
 
 <div class="chart-grid">

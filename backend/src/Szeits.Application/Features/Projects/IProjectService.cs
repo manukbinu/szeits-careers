@@ -11,4 +11,6 @@ public interface IProjectService
     Task<ProjectDto> CreateAsync(CreateProjectRequest request, CancellationToken cancellationToken = default);
 
     Task<ProjectDto> UpdateAsync(long id, UpdateProjectRequest request, CancellationToken cancellationToken = default);
+
+    Task DeleteAsync(long id, CancellationToken cancellationToken = default);
 }

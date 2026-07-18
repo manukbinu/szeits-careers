@@ -39,7 +39,7 @@
       @if (vacancy.minSalary || vacancy.maxSalary) {
         <p><strong>Salary:</strong> {{ vacancy.minSalary ?? '—' }} - {{ vacancy.maxSalary ?? '—' }} {{ vacancy.salaryCurrency }}</p>
       }
-      @if (vacancy.closingDate) { <p><strong>Closing date:</strong> {{ vacancy.closingDate }}</p> }
+      @if (vacancy.closingDate) { <p><strong>Closing date:</strong> {{ vacancy.closingDate | date: 'dd/MM/yyyy' }}</p> }
     </section>
 
     <section class="glass panel">

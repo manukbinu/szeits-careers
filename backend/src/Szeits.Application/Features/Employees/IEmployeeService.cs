@@ -15,4 +15,6 @@ public interface IEmployeeService
     Task<EmployeeDto> UpdateAsync(long id, UpdateEmployeeRequest request, CancellationToken cancellationToken = default);
 
     Task<EmployeeDto> TerminateAsync(long id, TerminateEmployeeRequest request, CancellationToken cancellationToken = default);
+
+    Task DeleteAsync(long id, CancellationToken cancellationToken = default);
 }

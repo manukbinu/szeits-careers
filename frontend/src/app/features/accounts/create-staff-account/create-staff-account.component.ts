@@ -42,6 +42,12 @@ export class CreateStaffAccountComponent implements OnInit {
     this.loadAccounts();
   }
 
+  cancel(): void {
+    this.form.reset({ role: RoleNames.HR });
+    this.errorMessage.set(null);
+    this.successMessage.set(null);
+  }
+
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

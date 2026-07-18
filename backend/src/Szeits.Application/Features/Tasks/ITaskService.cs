@@ -22,4 +22,6 @@ public interface ITaskService
     Task<TaskCommentDto> AddCommentAsync(long id, CreateTaskCommentRequest request, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<TaskCommentDto>> GetCommentsAsync(long id, CancellationToken cancellationToken = default);
+
+    Task DeleteAsync(long id, CancellationToken cancellationToken = default);
 }

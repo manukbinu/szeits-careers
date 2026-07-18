@@ -52,4 +52,11 @@ public class DepartmentsController(IDepartmentService departmentService) : Contr
         await departmentService.ReactivateAsync(id, cancellationToken);
         return NoContent();
     }
+
+    [HttpDelete("{id:long}")]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        await departmentService.DeleteAsync(id, cancellationToken);
+        return NoContent();
+    }
 }

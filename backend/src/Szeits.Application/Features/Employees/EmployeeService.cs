@@ -170,6 +170,21 @@ public class EmployeeService(
         return await GetByIdAsync(id, cancellationToken);
     }
 
+    public async Task DeleteAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var employee = await unitOfWork.Employees.GetByIdAsync(id, cancellationToken)
+            ?? throw new NotFoundException(nameof(Employee), id);
+
+        if (await unitOfWork.Departments.AnyAsync(d => d.ManagerEmployeeId == id, cancellationToken))
+            throw new ConflictException("Cannot delete this employee: they are set as a department manager.");
+
+        if (await unitOfWork.Tasks.AnyAsync(t => t.AssignedToEmployeeId == id, cancellationToken))
+            throw new ConflictException("Cannot delete this employee: they still have assigned tasks.");
+
+        unitOfWork.Employees.Remove(employee);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
     private async Task EnsureDepartmentAndManagerExistAsync(long departmentId, long? managerId, CancellationToken cancellationToken)
     {
         if (await unitOfWork.Departments.GetByIdAsync(departmentId, cancellationToken) is null)

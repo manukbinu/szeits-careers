@@ -137,36 +137,6 @@
   justify-content: center;
 }
 
-// Sweeping highlight on primary CTAs, replayed on hover.
-.shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.shine::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.65s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .shine:hover::after {
-    left: 125%;
-  }
-}
-
-@media (hover: none) {
-  .shine:active::after {
-    left: 125%;
-  }
-}
-
 // Floating glow orbs used as ambient background depth.
 .glow-orb {
   pointer-events: none;

@@ -41,4 +41,8 @@ export class VacanciesService {
   archive(id: number): Observable<Vacancy> {
     return this.http.put<Vacancy>(`${BASE_URL}/${id}/archive`, {});
   }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${BASE_URL}/${id}`);
+  }
 }

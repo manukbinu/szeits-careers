@@ -87,6 +87,14 @@ public class CandidatesController(ICandidateService candidateService, IEmployeeS
         return File(content, ResolveContentType(fileName), fileName);
     }
 
+    [HttpDelete("{id:long}")]
+    [Authorize(Policy = PermissionCodes.CandidatesDelete)]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        await candidateService.DeleteAsync(id, cancellationToken);
+        return NoContent();
+    }
+
     [HttpPost("{id:long}/convert-to-employee")]
     [Authorize(Policy = PermissionCodes.ApplicationsConvertToEmployee)]
     public async Task<ActionResult<EmployeeDto>> ConvertToEmployee(long id, ConvertToEmployeeRequest request, CancellationToken cancellationToken)

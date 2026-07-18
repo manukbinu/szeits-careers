@@ -19,7 +19,7 @@
         <div class="glass-strong application-card">
           <div>
             <h3 class="font-display">{{ application.vacancyTitle }}</h3>
-            <p class="subtitle">Applied {{ application.appliedAt | date: 'mediumDate' }}</p>
+            <p class="subtitle">Applied {{ application.appliedAt | date: 'dd/MM/yyyy' }}</p>
           </div>
           <div class="application-card-actions">
             <sz-status-badge [status]="application.status" />
