@@ -1,4 +1,8 @@
 <div class="page">
+  @if (backLink(); as backLink) {
+    <a [routerLink]="backLink.route" class="back-link"><mat-icon>arrow_back</mat-icon> {{ backLink.label }}</a>
+  }
+
   <header class="page-header">
     <h1 class="font-display">Open positions</h1>
     <p class="subtitle">Join the Szeits team — browse current openings below.</p>

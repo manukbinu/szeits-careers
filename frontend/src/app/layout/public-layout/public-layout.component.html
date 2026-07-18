@@ -7,7 +7,11 @@
 
     <nav class="public-nav">
       <a mat-button routerLink="/careers">Vacancies</a>
-      <a mat-flat-button class="btn-primary" routerLink="/auth/login">Log in</a>
+      @if (dashboardRoute(); as dashboardRoute) {
+        <a mat-flat-button class="btn-primary" [routerLink]="dashboardRoute">My dashboard</a>
+      } @else {
+        <a mat-flat-button class="btn-primary" routerLink="/auth/login">Log in</a>
+      }
     </nav>
   </header>
 

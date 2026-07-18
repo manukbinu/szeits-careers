@@ -29,7 +29,6 @@ export class VacancyDetailComponent implements OnInit {
   protected readonly vacancy = signal<PublicVacancyDetail | null>(null);
   protected readonly isLoading = signal(true);
   protected readonly isApplying = signal(false);
-  protected readonly applyMessage = signal<string | null>(null);
   protected readonly applyError = signal<string | null>(null);
 
   protected readonly isCandidate = () => this.sessionStore.hasRole(RoleNames.Candidate);
@@ -60,7 +59,7 @@ export class VacancyDetailComponent implements OnInit {
     this.applicationsService.applyBySlug(vacancy.slug).subscribe({
       next: () => {
         this.isApplying.set(false);
-        this.applyMessage.set('Your application was submitted successfully.');
+        this.router.navigateByUrl('/candidate/applications');
       },
       error: (error: unknown) => {
         this.isApplying.set(false);

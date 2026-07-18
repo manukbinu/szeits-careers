@@ -15,9 +15,7 @@
     </header>
 
     <section class="glass-strong panel apply-panel">
-      @if (applyMessage()) {
-        <p class="success-banner">{{ applyMessage() }}</p>
-      } @else if (!sessionStore.isAuthenticated()) {
+      @if (!sessionStore.isAuthenticated()) {
         <button mat-flat-button class="btn-primary shine" (click)="apply()">Log in to apply</button>
       } @else if (isCandidate()) {
         <button mat-flat-button class="btn-primary shine" [disabled]="isApplying()" (click)="apply()">
