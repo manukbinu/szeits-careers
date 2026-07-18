@@ -111,6 +111,14 @@ public class AuthController(IAuthService authService, ICurrentUserService curren
         return Ok(user);
     }
 
+    [HttpPut("me")]
+    [Authorize]
+    public async Task<ActionResult<CurrentUserDto>> UpdateProfile(UpdateProfileRequest request, CancellationToken cancellationToken)
+    {
+        var user = await authService.UpdateProfileAsync(currentUserService.UserId!.Value, request, cancellationToken);
+        return Ok(user);
+    }
+
     private void SetRefreshTokenCookie(string refreshToken)
     {
         Response.Cookies.Append(RefreshTokenCookieName, refreshToken, new CookieOptions

@@ -16,3 +16,5 @@ public record VerifyEmailRequest(string Email, string Token);
 public record ResendVerificationEmailRequest(string Email);
 
 public record ChangePasswordRequest(string CurrentPassword, string NewPassword);
+
+public record UpdateProfileRequest(string FirstName, string LastName);

@@ -208,6 +208,19 @@ public class AuthService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<CurrentUserDto> UpdateProfileAsync(long userId, UpdateProfileRequest request, CancellationToken cancellationToken = default)
+    {
+        var user = await unitOfWork.Users.GetByIdWithRolesAsync(userId, cancellationToken)
+            ?? throw new NotFoundException(nameof(User), userId);
+
+        user.FirstName = request.FirstName;
+        user.LastName = request.LastName;
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return BuildCurrentUserDto(user);
+    }
+
     public async Task<CurrentUserDto> GetCurrentUserAsync(long userId, CancellationToken cancellationToken = default)
     {
         var user = await unitOfWork.Users.GetByIdWithRolesAsync(userId, cancellationToken)

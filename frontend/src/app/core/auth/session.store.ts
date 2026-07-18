@@ -41,4 +41,9 @@ export class SessionStore {
     const user = this._currentUser();
     if (user) this._currentUser.set({ ...user, resumeParseStatus: status });
   }
+
+  /** Replaces the cached user after a profile edit — the response from PUT /auth/me. */
+  updateUser(user: CurrentUser): void {
+    this._currentUser.set(user);
+  }
 }

@@ -55,6 +55,10 @@
         {{ sessionStore.currentUser()?.firstName }}
       </button>
       <mat-menu #userMenu="matMenu">
+        <a mat-menu-item [routerLink]="accountRoute()">
+          <mat-icon>manage_accounts</mat-icon>
+          <span>My account</span>
+        </a>
         <button mat-menu-item (click)="logout()">
           <mat-icon>logout</mat-icon>
           <span>Sign out</span>

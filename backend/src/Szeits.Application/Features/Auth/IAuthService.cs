@@ -24,5 +24,7 @@ public interface IAuthService
 
     Task ChangePasswordAsync(long userId, ChangePasswordRequest request, CancellationToken cancellationToken = default);
 
+    Task<CurrentUserDto> UpdateProfileAsync(long userId, UpdateProfileRequest request, CancellationToken cancellationToken = default);
+
     Task<CurrentUserDto> GetCurrentUserAsync(long userId, CancellationToken cancellationToken = default);
 }

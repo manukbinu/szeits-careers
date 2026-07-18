@@ -50,6 +50,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/dashboard/super-admin/super-admin-dashboard.component').then((m) => m.SuperAdminDashboardComponent),
       },
       {
+        path: 'account',
+        loadComponent: () => import('./features/account/account.component').then((m) => m.AccountComponent),
+      },
+      {
         path: 'accounts',
         loadComponent: () =>
           import('./features/accounts/create-staff-account/create-staff-account.component').then((m) => m.CreateStaffAccountComponent),
@@ -137,6 +141,10 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', loadComponent: () => import('./features/dashboard/hr/hr-dashboard.component').then((m) => m.HrDashboardComponent) },
       {
+        path: 'account',
+        loadComponent: () => import('./features/account/account.component').then((m) => m.AccountComponent),
+      },
+      {
         path: 'departments',
         loadComponent: () => import('./features/departments/department-list/department-list.component').then((m) => m.DepartmentListComponent),
       },
@@ -212,6 +220,10 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('./features/dashboard/admin/admin-dashboard.component').then((m) => m.AdminDashboardComponent),
+      },
+      {
+        path: 'account',
+        loadComponent: () => import('./features/account/account.component').then((m) => m.AccountComponent),
       },
       {
         path: 'departments',
@@ -291,6 +303,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/dashboard/employee/employee-dashboard.component').then((m) => m.EmployeeDashboardComponent),
       },
       {
+        path: 'account',
+        loadComponent: () => import('./features/account/account.component').then((m) => m.AccountComponent),
+      },
+      {
         path: 'tasks',
         loadComponent: () => import('./features/tasks/my-tasks-board/my-tasks-board.component').then((m) => m.MyTasksBoardComponent),
       },
@@ -337,6 +353,10 @@ export const routes: Routes = [
           {
             path: 'profile',
             loadComponent: () => import('./features/candidates/my-profile/my-profile.component').then((m) => m.MyProfileComponent),
+          },
+          {
+            path: 'account',
+            loadComponent: () => import('./features/account/account.component').then((m) => m.AccountComponent),
           },
         ],
       },

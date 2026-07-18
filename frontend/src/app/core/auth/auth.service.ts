@@ -10,6 +10,7 @@ import {
   RegisterRequest,
   ResendVerificationEmailRequest,
   ResetPasswordRequest,
+  UpdateProfileRequest,
   VerifyEmailRequest,
 } from './auth.models';
 import { SessionStore } from './session.store';
@@ -67,6 +68,12 @@ export class AuthService {
 
   fetchCurrentUser(): Observable<CurrentUser> {
     return this.http.get<CurrentUser>(`${BASE_URL}/me`);
+  }
+
+  updateProfile(request: UpdateProfileRequest): Observable<CurrentUser> {
+    return this.http.put<CurrentUser>(`${BASE_URL}/me`, request).pipe(
+      tap((user) => this.sessionStore.updateUser(user)),
+    );
   }
 
   /** Called once on app bootstrap. The access token lives in memory only (see SessionStore),

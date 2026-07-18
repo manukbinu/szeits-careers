@@ -1,0 +1,106 @@
+<div class="page">
+  <header class="page-header">
+    <h1 class="font-display">My account</h1>
+    <p class="subtitle">Update your details and password.</p>
+  </header>
+
+  <section class="glass-strong panel">
+    <h2>Profile</h2>
+
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="form">
+      <mat-form-field appearance="outline">
+        <mat-label>First name</mat-label>
+        <input matInput formControlName="firstName" autocomplete="given-name" />
+        @if (profileForm.controls.firstName.hasError('required') && profileForm.controls.firstName.touched) {
+          <mat-error>First name is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Last name</mat-label>
+        <input matInput formControlName="lastName" autocomplete="family-name" />
+        @if (profileForm.controls.lastName.hasError('required') && profileForm.controls.lastName.touched) {
+          <mat-error>Last name is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput [value]="sessionStore.currentUser()?.email" disabled />
+      </mat-form-field>
+
+      @if (profileErrorMessage()) {
+        <p class="error-banner">{{ profileErrorMessage() }}</p>
+      }
+      @if (profileSavedMessage()) {
+        <p class="success-banner">{{ profileSavedMessage() }}</p>
+      }
+
+      <div class="form-actions">
+        <button mat-flat-button type="submit" class="btn-primary shine" [disabled]="isSavingProfile()">
+          @if (isSavingProfile()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Save changes
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="glass panel">
+    <h2>Change password</h2>
+
+    <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="form">
+      <mat-form-field appearance="outline">
+        <mat-label>Current password</mat-label>
+        <input matInput [type]="hideCurrentPassword() ? 'password' : 'text'" formControlName="currentPassword" autocomplete="current-password" />
+        <button mat-icon-button matSuffix type="button" (click)="hideCurrentPassword.set(!hideCurrentPassword())" [attr.aria-label]="'Toggle password visibility'">
+          <mat-icon>{{ hideCurrentPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (passwordForm.controls.currentPassword.hasError('required') && passwordForm.controls.currentPassword.touched) {
+          <mat-error>Current password is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>New password</mat-label>
+        <input matInput [type]="hideNewPassword() ? 'password' : 'text'" formControlName="newPassword" autocomplete="new-password" />
+        <button mat-icon-button matSuffix type="button" (click)="hideNewPassword.set(!hideNewPassword())" [attr.aria-label]="'Toggle password visibility'">
+          <mat-icon>{{ hideNewPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (passwordForm.controls.newPassword.hasError('required') && passwordForm.controls.newPassword.touched) {
+          <mat-error>New password is required.</mat-error>
+        }
+        @if (passwordForm.controls.newPassword.hasError('complexity') && passwordForm.controls.newPassword.touched) {
+          <mat-error>Must be 8+ characters with upper, lower, digit and special character.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Confirm new password</mat-label>
+        <input matInput [type]="hideNewPassword() ? 'password' : 'text'" formControlName="confirmPassword" autocomplete="new-password" />
+        @if (passwordForm.hasError('mismatch') && passwordForm.controls.confirmPassword.touched) {
+          <mat-error>Passwords do not match.</mat-error>
+        }
+      </mat-form-field>
+
+      @if (passwordErrorMessage()) {
+        <p class="error-banner">{{ passwordErrorMessage() }}</p>
+      }
+      @if (passwordSavedMessage()) {
+        <p class="success-banner">{{ passwordSavedMessage() }}</p>
+      }
+
+      <div class="form-actions">
+        <button mat-flat-button type="submit" class="btn-primary shine" [disabled]="isSavingPassword()">
+          @if (isSavingPassword()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Change password
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

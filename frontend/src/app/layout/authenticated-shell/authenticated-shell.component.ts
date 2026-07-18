@@ -35,6 +35,14 @@ function recruitmentNavItems(base: string): NavItem[] {
   ];
 }
 
+const ACCOUNT_ROUTE_BY_ROLE: Record<string, string> = {
+  [RoleNames.SuperAdmin]: '/super-admin/account',
+  [RoleNames.HR]: '/hr/account',
+  [RoleNames.Admin]: '/admin/account',
+  [RoleNames.Employee]: '/employee/account',
+  [RoleNames.Candidate]: '/candidate/account',
+};
+
 const NAV_BY_ROLE: Record<string, NavItem[]> = {
   [RoleNames.SuperAdmin]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/super-admin' },
@@ -62,6 +70,7 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
   ],
   [RoleNames.Candidate]: [
     { label: 'Dashboard', icon: 'dashboard', route: '/candidate' },
+    { label: 'Browse vacancies', icon: 'work', route: '/careers' },
     { label: 'My applications', icon: 'assignment', route: '/candidate/applications' },
     { label: 'My profile', icon: 'person', route: '/candidate/profile' },
   ],
@@ -102,6 +111,12 @@ export class AuthenticatedShellComponent implements OnInit {
     const user = this.sessionStore.currentUser();
     if (!user) return [];
     return user.roles.flatMap((role) => NAV_BY_ROLE[role] ?? []);
+  });
+
+  protected readonly accountRoute = computed<string>(() => {
+    const user = this.sessionStore.currentUser();
+    const role = user?.roles.find((r) => ACCOUNT_ROUTE_BY_ROLE[r]);
+    return role ? ACCOUNT_ROUTE_BY_ROLE[role] : '/';
   });
 
   protected readonly currentUrl = signal(this.router.url);
